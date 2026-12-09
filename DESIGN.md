@@ -1,0 +1,31 @@
+# NØ·FIN: decisões de design
+
+## Princípios (em ordem: o de cima vence quando dois brigam)
+
+1. **Um número por tela.** O "Pode gastar" é o herói da tela inicial. Todo o resto apoia esse número.
+2. **Vermelho é alarme.** Só aparece em risco: limite perto do fim, orçamento estourado, conta atrasada, erro. A única exceção é o ponto da marca.
+3. **Ponto só onde há dado.** A matriz de pontos desenha números, o anel do limite, barras e o horizonte de gastos. Nunca é enfeite.
+4. **O dinheiro fica no aparelho.** Sem internet, dados cifrados, bloqueio automático.
+
+## Marca
+
+`NØ·FIN` em Doto. O símbolo é um Ø em matriz de pontos 9×9 com o ponto central vermelho, que é o "·" do nome. O ícone do app é o símbolo branco sobre preto, nas versões adaptativa (Android) e PNG (PWA).
+
+## Tokens
+
+| Grupo | Valores |
+|---|---|
+| Cor | `--bg` `--surface` `--ink` `--muted` `--line` `--field` `--accent` `--danger`, cada um com valor claro e escuro via `light-dark()` |
+| Tipo | Doto 900 para números e marca. Space Mono 400/700 para o resto. Escala 1,25: 12, 14, 16, 20, 25, 39, 49 px. Corpo de 16 px |
+| Espaço | Base 4: 4, 8, 12, 16, 24, 32, 48 |
+| Forma | Raio 12 (campos), 24 (blocos), pílula (botões). Toque mínimo de 48 px |
+| Movimento | 120, 200 e 300 ms. Entrada desacelera, saída acelera. "Reduzir movimento" zera as durações |
+
+O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda dos campos acima de 3:1.
+
+## Padrões
+
+- **Android:** barra inferior com 4 destinos e rótulos, mais o botão de ação (+) no canto inferior direito. O botão Voltar do sistema fecha a folha aberta e depois volta pelas telas.
+- **PC:** trilho lateral com o botão "Lançar" no topo e a tela inicial em duas colunas.
+- **Formulários:** rótulo sempre visível acima do campo. O erro aparece junto do formulário e mantém o que você digitou.
+- **Excluir:** sem caixa de confirmação. Um aviso com Desfazer fica na tela por 6 segundos.

@@ -1,0 +1,27 @@
+// App Android mínimo: uma WebView que abre o app de ../www, sem bibliotecas extras.
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'app.nofin'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.nofin'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDirs = ['../www']
+    // Assina a versão final só se o GitHub Actions receber a chave (veja o README).
+    signingConfigs {
+        release {
+            if (System.getenv('KS_FILE')) {
+                storeFile file(System.getenv('KS_FILE'))
+                storePassword System.getenv('KS_PASS')
+                keyAlias System.getenv('KS_ALIAS')
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+    buildTypes.release.signingConfig = System.getenv('KS_FILE') ? signingConfigs.release : null
+}

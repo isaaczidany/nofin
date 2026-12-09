@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src data:; img-src 'self' file: data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>NØ·FIN</title>
+<meta name="claude:search" content="App de controle financeiro offline com visual inspirado na Nothing: matriz de pontos, preto, branco e um ponto vermelho. Mostra quanto ainda pode gastar no mês num anel de pontos com um gato que reage aos gastos, além de categorias, contas fixas, dívidas, metas e uma linha de comando. Também chamado de app de finanças pessoais ou controle de gastos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true" hidden></canvas>
+<div id="app"></div>
+<dialog id="dlg" aria-label="Painel"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

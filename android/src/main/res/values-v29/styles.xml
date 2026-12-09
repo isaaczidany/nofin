@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android 10+: segue o tema claro/escuro do sistema (a WebView usa isso no prefers-color-scheme) -->
+    <style name="App" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

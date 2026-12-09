@@ -1,0 +1,52 @@
+// Teste das contas e do cofre, sem dependências: node test.mjs
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const store = new Map();
+const ctx = vm.createContext({ crypto, TextEncoder, TextDecoder, btoa, atob, structuredClone, console,
+  localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) } });
+vm.runInContext(readFileSync(new URL('./www/app.js', import.meta.url), 'utf8'), ctx);
+const js = s => vm.runInContext(s, ctx);
+let n = 0; const t = async (name, f) => { await f(); n++; console.log('ok', name); };
+
+await t('valores em formato brasileiro', () => { assert.equal(js("nm('R$ 1.500,50')"), 1500.5); assert.equal(js("nm('32.5')"), 32.5); });
+await t('datas: meses e dia 31 em fevereiro', () => { assert.equal(js("diff('2026-11','2027-02')"), 3); assert.equal(js("dd('2026-02',31)"), '2026-02-28'); assert.equal(js("sh('2026-12',1)"), '2027-01'); });
+await t('somar valor numa dívida ajusta as parcelas restantes', () => {
+  js("var g={tx:[{id:9,v:200}],dp:{'1:2026-01':9},dv:[]},x={id:1,n:'a',tot:1200,v:200,p:6,d:5,c:1,s:'2026-01'};g.dv.push(x);bump(g,x,120)");
+  assert.equal(js('x.tot'), 1320); assert.equal(js('x.v'), 224); assert.equal(js('x.tot-dvs(g,x).s'), 1120);
+  assert.equal(js("dvm(g,'2026-01')[0].v"), 200); assert.equal(js("dvm(g,'2026-02')[0].v"), 224);
+});
+await t('limite em % dos ganhos', () => assert.equal(js("lim({lp:30,lim:0,tx:[{t:'r',v:3000,date:'2026-01-05'}]},'2026-01')"), 900));
+await t('importação rejeita dados malformados', () => { assert.equal(js("okGroup({id:1,n:'x',tx:[{id:1,v:'10',date:'2026-01-01'}]})"), null); assert.ok(js("okGroup({id:1,n:'x'})")); });
+
+await t('cadastro cifra os dados e não guarda a senha', async () => {
+  const r = await js("register('ana','senha-forte-1')");
+  assert.match(r.rc, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  const raw = [...store.values()].join('');
+  assert.ok(!raw.includes('senha-forte-1') && !raw.includes('Pessoal'), 'nada em texto puro');
+  ctx.rc = r.rc;
+});
+await t('senha errada falha e trava após 5 tentativas', async () => {
+  for (let i = 0; i < 5; i++) await assert.rejects(js("login('ana','errada')"));
+  await assert.rejects(js("login('ana','senha-forte-1')"), /Espere/);
+  js("(()=>{const a=AC();a.ana.t=0;ls.set('nofin',a)})()");
+  await js("login('ana','senha-forte-1')"); assert.equal(js('V.groups[0].n'), 'Pessoal');
+});
+await t('código de recuperação troca a senha sem perder dados', async () => {
+  js("G().tx.push({id:1,t:'g',v:50,c:1,d:'',date:'2026-01-01'})"); await js('save()');
+  const r = await js(`resetPw('ana','${ctx.rc.toLowerCase()}','outra-senha-2')`); assert.ok(r.rc && r.rc != ctx.rc);
+  await assert.rejects(js(`resetPw('ana','${ctx.rc}','x-x-x-x-x')`)); // o código usado deixa de valer
+  await js("login('ana','outra-senha-2')"); assert.equal(js('G().tx.length'), 1);
+});
+await t('backup: só abre com a senha certa', async () => {
+  const txt = await js("seal({groups:V.groups},'backup-123')");
+  assert.equal((await js(`unseal(${JSON.stringify(txt)},'backup-123')`)).groups[0].n, 'Pessoal');
+  await assert.rejects(js(`unseal(${JSON.stringify(txt)},'errada')`));
+});
+await t('migra a conta da versão antiga e apaga o texto puro', async () => {
+  store.set('nf', JSON.stringify({ users: [{ u: 'bia', p: btoa('1234') }], groups: [{ id: 5, o: 'bia', m: ['bia'], n: 'Casa', lim: 100, cats: [{ i: 1, n: 'A', t: 'g' }], tx: [{ id: 2, t: 'g', v: 10, c: 1, d: '', date: '2026-01-01' }] }] }));
+  const r = await js("login('bia','1234')"); assert.ok(r.rc && r.weak);
+  assert.equal(js('V.groups[0].n'), 'Casa'); assert.equal(js('V.groups[0].fx.length'), 0); assert.equal(store.has('nf'), false);
+});
+console.log(n + ' testes passaram');
