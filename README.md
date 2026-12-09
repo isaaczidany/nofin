@@ -116,7 +116,7 @@ Achou uma falha? Abra uma issue sem detalhes e peça um contato privado.
 | `DESIGN.md` | princípios, marca e tokens de design |
 | `.github/workflows/build.yml` | testa, gera o APK e publica o site |
 
-**Publicar uma versão:** crie e envie uma tag, como `git tag v1.0.0 && git push --tags`. O workflow roda os testes, gera o APK e cria a Release com o arquivo anexado. A cada push na `main`, o app web vai para o GitHub Pages.
+**Publicar uma versão:** no GitHub, em Releases, Draft a new release, crie a tag (por exemplo `v1.0.0`) e publique. Pelo terminal, `git tag v1.0.0 && git push --tags` faz o mesmo. O workflow roda os testes, gera o APK e anexa à Release em poucos minutos. A cada push na `main`, o app web vai para o GitHub Pages.
 
 **Ativar o GitHub Pages:** uma vez só, em Settings, Pages, Source, escolha **GitHub Actions**.
 

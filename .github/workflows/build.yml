@@ -1,8 +1,9 @@
 # Testa, gera o APK e publica o app web.
-# Tag v* cria a Release com o APK. Push na main publica www/ no GitHub Pages.
+# Tag v* ou Release publicada pelo site: o APK vai para a Release. Push na main publica www/ no GitHub Pages.
 name: build
 on:
   push: { branches: [main], tags: ['v*'] }
+  release: { types: [published] }
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write }
 jobs:
@@ -31,10 +32,12 @@ jobs:
           mkdir -p ../dist && cp build/outputs/apk/*/*.apk ../dist/
       - uses: actions/upload-artifact@v4
         with: { name: nofin-apk, path: dist/*.apk }
-      - name: Criar a Release
+      - name: Anexar o APK à Release
         if: startsWith(github.ref, 'refs/tags/')
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" dist/*.apk --generate-notes
+        run: |
+          if [ "${{ github.event_name }}" = release ]; then gh release upload "$GITHUB_REF_NAME" dist/*.apk --clobber
+          else gh release create "$GITHUB_REF_NAME" dist/*.apk --generate-notes; fi
   pages:
     # só depois que o repositório for público e o Pages estiver em "GitHub Actions"
     if: github.ref == 'refs/heads/main' && !github.event.repository.private
