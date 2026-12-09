@@ -372,16 +372,17 @@ function bg(g) { // horizonte de pontos: gastos dos últimos meses (o atual em d
 /* ---------- início ---------- */
 let idle, hid = 0;
 const poke = () => { clearTimeout(idle); if (K) idle = setTimeout(lock, 5 * 60e3); };
-function splash() { // abertura: os pontos do Ø acendem em diagonal, o ponto vermelho estoura por último e o nome aparece
+function splash() { // abertura no estilo da referência: o Ø surge, ecos do anel se espalham para cima e para baixo, o nome sai do desfoque
   if (sessionStorage.getItem('nofin:nosplash')) return sessionStorage.removeItem('nofin:nosplash');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ring = `<svg class="mark ghost" viewBox="0 0 90 90" aria-hidden="true">${MARKP.map((row, r) => [...row].map((ch, c) => ch == '#' && r + c != 8 ? `<circle cx="${c * 10 + 5}" cy="${r * 10 + 5}" r="3.6" class="k1"/>` : '').join('')).join('')}</svg>`;
   const el = document.createElement('div'); el.id = 'spl'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = MARK + '<p class="dot w">' + [...'NØ·FIN'].map(ch => `<span class="${ch == '·' ? 'k' : ''}">${ch}</span>`).join('') + '</p>';
-  el.querySelectorAll('circle').forEach(c => { const d = c.classList.contains('k2') ? 520 : ((+c.getAttribute('cx') + +c.getAttribute('cy') - 10) / 10) * 35; c.style.animationDelay = d + 'ms'; });
-  el.querySelectorAll('.w span').forEach((c, i) => c.style.animationDelay = 640 + i * 55 + 'ms');
+  el.innerHTML = `<div class="stage">${ring.repeat(4)}${MARK}</div><p class="dot w">${[...'NØ·FIN'].map(ch => `<span class="${ch == '·' ? 'k' : ''}">${ch}</span>`).join('')}</p>`;
+  el.querySelectorAll('.ghost').forEach((g, i) => { g.style.setProperty('--y', ['-70%', '70%', '-140%', '140%'][i]); g.style.animationDelay = 380 + (i >> 1) * 140 + 'ms'; });
+  el.querySelectorAll('.w span').forEach((c, i) => c.style.animationDelay = 1250 + i * 70 + 'ms');
   document.body.append(el);
   const out = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 450); };
-  el.addEventListener('click', out); setTimeout(out, 1750);
+  el.addEventListener('click', out); setTimeout(out, 2500);
 }
 function init() {
   document.documentElement.lang = LANG == 'en' ? 'en' : 'pt-BR';

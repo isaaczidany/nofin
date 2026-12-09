@@ -192,16 +192,19 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
   #toast { bottom: var(--s5); left: calc(50% + 110px); }
 }
 
-/* abertura */
-#spl { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: var(--s5); background: var(--bg); cursor: pointer; }
-#spl .mark { width: min(36vw, 144px); overflow: visible; }
-#spl circle { transform-box: fill-box; transform-origin: center; animation: sp-dot 420ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
-#spl circle.k2 { animation: sp-red 620ms cubic-bezier(.34, 1.56, .64, 1) backwards; }
+/* abertura: o Ø surge, ecos do anel se espalham e o nome sai do desfoque */
+#spl { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: var(--s5); background: var(--bg); cursor: pointer; overflow: hidden; }
+#spl .stage { position: relative; width: min(36vw, 144px); aspect-ratio: 1; }
+#spl .mark { position: absolute; inset: 0; width: 100%; overflow: visible; }
+#spl .stage > .mark:not(.ghost) { animation: sp-in 600ms var(--e-in) backwards, sp-grow 900ms cubic-bezier(.34, 1.56, .64, 1) 350ms backwards; }
+#spl .ghost { opacity: 0; animation: sp-ghost 1100ms var(--e-in) both; }
+#spl .ghost circle { fill: var(--ink); }
 #spl .w { font-size: var(--t-2xl); letter-spacing: .04em; }
-#spl .w span { display: inline-block; animation: sp-ch 420ms var(--e-in) backwards; }
+#spl .w span { display: inline-block; animation: sp-ch 600ms var(--e-in) backwards; }
 #spl .w .k { color: var(--accent); }
 #spl.out { animation: sp-out 420ms var(--e-out) forwards; pointer-events: none; }
-@keyframes sp-dot { from { transform: scale(0); opacity: 0; } }
-@keyframes sp-red { 0% { transform: scale(0); } 55% { transform: scale(2.2); } 100% { transform: scale(1); } }
-@keyframes sp-ch { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+@keyframes sp-in { from { opacity: 0; transform: scale(.7); filter: blur(8px); } }
+@keyframes sp-grow { from { transform: scale(.88); } }
+@keyframes sp-ghost { 0% { opacity: 0; transform: none; filter: blur(0); } 18% { opacity: .75; } 100% { opacity: 0; transform: translateY(var(--y)) scale(1.18); filter: blur(10px); } }
+@keyframes sp-ch { from { opacity: 0; filter: blur(10px); transform: translateY(6px); } }
 @keyframes sp-out { to { opacity: 0; transform: scale(1.06); } }
