@@ -377,12 +377,12 @@ function splash() { // abertura no estilo da referência: o Ø surge, ecos do an
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ring = `<svg class="mark ghost" viewBox="0 0 90 90" aria-hidden="true">${MARKP.map((row, r) => [...row].map((ch, c) => ch == '#' && r + c != 8 ? `<circle cx="${c * 10 + 5}" cy="${r * 10 + 5}" r="3.6" class="k1"/>` : '').join('')).join('')}</svg>`;
   const el = document.createElement('div'); el.id = 'spl'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<div class="stage">${ring.repeat(4)}${MARK}</div><p class="dot w">${[...'NØ·FIN'].map(ch => `<span class="${ch == '·' ? 'k' : ''}">${ch}</span>`).join('')}</p>`;
+  el.innerHTML = `<div class="stage">${ring.repeat(4)}${MARK}</div><p class="dot w"><span class="p">&gt;</span><span class="tx"></span><i class="cur"></i></p>`;
   el.querySelectorAll('.ghost').forEach((g, i) => { g.style.setProperty('--y', ['-70%', '70%', '-140%', '140%'][i]); g.style.animationDelay = 380 + (i >> 1) * 140 + 'ms'; });
-  el.querySelectorAll('.w span').forEach((c, i) => c.style.animationDelay = 1250 + i * 70 + 'ms');
+  const tx = el.querySelector('.tx'); [...'NØ·FIN'].forEach((ch, i) => setTimeout(() => tx.insertAdjacentHTML('beforeend', ch == '·' ? '<b>·</b>' : ch), 1300 + i * 110)); // digitado como num terminal
   document.body.append(el);
   const out = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 450); };
-  el.addEventListener('click', out); setTimeout(out, 2500);
+  el.addEventListener('click', out); setTimeout(out, 2900);
 }
 function init() {
   document.documentElement.lang = LANG == 'en' ? 'en' : 'pt-BR';

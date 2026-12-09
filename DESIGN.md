@@ -23,7 +23,7 @@
 
 ## Abertura
 
-Ao abrir o app, os pontos do Ø acendem em diagonal, o ponto vermelho estoura por último e o nome NØ·FIN aparece letra a letra. Depois a tela some com um leve zoom. São cerca de 1,8 s. Um toque pula a abertura, e com "reduzir movimento" ela não aparece.
+Ao abrir o app, o Ø de pontos surge do desfoque e cresce com um leve repique, enquanto cópias do anel se espalham para cima e para baixo e somem. Em seguida o nome é digitado como num terminal, `> NØ·FIN`, com o cursor piscando. Depois a tela some com um leve zoom. São cerca de 2,9 s. Um toque pula a abertura, e com "reduzir movimento" ela não aparece.
 
 O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda dos campos acima de 3:1.
 

@@ -192,19 +192,21 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
   #toast { bottom: var(--s5); left: calc(50% + 110px); }
 }
 
-/* abertura: o Ø surge, ecos do anel se espalham e o nome sai do desfoque */
+/* abertura: o Ø surge, ecos do anel se espalham e o nome é digitado como num terminal */
 #spl { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: var(--s5); background: var(--bg); cursor: pointer; overflow: hidden; }
 #spl .stage { position: relative; width: min(36vw, 144px); aspect-ratio: 1; }
 #spl .mark { position: absolute; inset: 0; width: 100%; overflow: visible; }
 #spl .stage > .mark:not(.ghost) { animation: sp-in 600ms var(--e-in) backwards, sp-grow 900ms cubic-bezier(.34, 1.56, .64, 1) 350ms backwards; }
 #spl .ghost { opacity: 0; animation: sp-ghost 1100ms var(--e-in) both; }
 #spl .ghost circle { fill: var(--ink); }
-#spl .w { font-size: var(--t-2xl); letter-spacing: .04em; }
-#spl .w span { display: inline-block; animation: sp-ch 600ms var(--e-in) backwards; }
-#spl .w .k { color: var(--accent); }
+#spl .w { display: flex; align-items: center; width: 9ch; font-size: var(--t-2xl); letter-spacing: .04em; animation: sp-ch 300ms var(--e-in) 1150ms backwards; }
+#spl .w .p { color: var(--muted); margin-right: .5ch; }
+#spl .w b { color: var(--accent); font-weight: inherit; }
+#spl .cur { width: .55em; height: .9em; margin-left: .08em; background: var(--ink); animation: sp-blink 1s steps(1) infinite; }
 #spl.out { animation: sp-out 420ms var(--e-out) forwards; pointer-events: none; }
 @keyframes sp-in { from { opacity: 0; transform: scale(.7); filter: blur(8px); } }
 @keyframes sp-grow { from { transform: scale(.88); } }
 @keyframes sp-ghost { 0% { opacity: 0; transform: none; filter: blur(0); } 18% { opacity: .75; } 100% { opacity: 0; transform: translateY(var(--y)) scale(1.18); filter: blur(10px); } }
-@keyframes sp-ch { from { opacity: 0; filter: blur(10px); transform: translateY(6px); } }
+@keyframes sp-ch { from { opacity: 0; } }
+@keyframes sp-blink { 50% { opacity: 0; } }
 @keyframes sp-out { to { opacity: 0; transform: scale(1.06); } }
