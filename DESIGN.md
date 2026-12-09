@@ -21,6 +21,10 @@
 | Forma | Raio 12 (campos), 24 (blocos), pílula (botões). Toque mínimo de 48 px |
 | Movimento | 120, 200 e 300 ms. Entrada desacelera, saída acelera. "Reduzir movimento" zera as durações |
 
+## Abertura
+
+Ao abrir o app, os pontos do Ø acendem em diagonal, o ponto vermelho estoura por último e o nome NØ·FIN aparece letra a letra. Depois a tela some com um leve zoom. São cerca de 1,8 s. Um toque pula a abertura, e com "reduzir movimento" ela não aparece.
+
 O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda dos campos acima de 3:1.
 
 ## Padrões

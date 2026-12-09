@@ -2,7 +2,7 @@
 
 Controle financeiro offline, no visual da Nothing. Você registra o que ganha e gasta, define quanto pode gastar no mês e acompanha tudo num anel de pontos com um gato que reage aos seus gastos.
 
-O app não usa internet. Tudo fica no seu aparelho, cifrado com a sua senha.
+O app não usa internet. Tudo fica no seu aparelho, cifrado com a sua senha. Disponível em português e inglês.
 
 ## Instalar
 
@@ -13,6 +13,8 @@ O app não usa internet. Tudo fica no seu aparelho, cifrado com a sua senha.
 Os dados de cada instalação ficam só nela. O APK e o app do navegador não compartilham dados entre si.
 
 ## Primeiro uso
+
+Ao abrir, o app mostra uma animação com a logo (toque para pular). Na primeira vez, escolha o idioma: português (Brasil) ou inglês. Dá para trocar depois em **Perfil, Idioma**.
 
 1. **Crie uma conta:** toque em "Criar conta" e escolha um usuário e uma senha com pelo menos 8 caracteres.
 2. **Anote o código de recuperação** que aparece em seguida, no formato `XXXX-XXXX-XXXX`. Guarde em papel ou num gerenciador de senhas. Ele é a única forma de entrar se você esquecer a senha, e não aparece de novo.
@@ -52,6 +54,7 @@ Mostra o mês atual ao lado do anterior, por categoria, com a variação em porc
 
 ### Perfil
 
+- **Idioma:** português ou inglês. O app reinicia ao trocar.
 - **Tema:** do sistema, claro ou escuro.
 - **Bloquear agora.** O app também se bloqueia sozinho depois de 5 minutos sem uso.
 - **Grupos:** controles separados, por exemplo Casa e Trabalho. O grupo ativo aparece no topo da tela.
@@ -64,19 +67,21 @@ Errou alguma coisa? Excluir e pagar mostram um aviso com **Desfazer** por 6 segu
 
 No fim da tela inicial, digite um comando e tecle Enter. Ao começar a digitar, o formato do comando aparece embaixo. `ajuda` lista todos.
 
-| Comando | Exemplo |
-|---|---|
-| `gasto [valor] [nome] #categoria` | `gasto 32 almoço #alimentação` |
-| `ganho [valor] [nome] #categoria` | `ganho 3000 salário` |
-| `limite [valor ou %]` | `limite 1500` ou `limite 70%` |
-| `orc [categoria] [valor]` | `orc lazer 300` |
-| `fixo [valor] [nome] dia [dia] #categoria` | `fixo 1200 aluguel dia 5 #moradia` |
-| `divida [total] [nome] x[parcelas] dia [dia]` | `divida 1200 notebook x6 dia 10` |
-| `pagar [nome]` | `pagar aluguel` |
-| `somar [dívida] [valor]` | `somar notebook 120` |
-| `meta [nome] [valor]` | `meta viagem 3000` |
-| `guardar [meta] [valor]` | `guardar viagem 200` |
-| `saldo` | `saldo` |
+| Comando | Em inglês | Exemplo |
+|---|---|---|
+| `gasto [valor] [nome] #categoria` | `spend` | `gasto 32 almoço #alimentação` |
+| `ganho [valor] [nome] #categoria` | `earn` | `ganho 3000 salário` |
+| `limite [valor ou %]` | `limit` | `limite 1500` ou `limite 70%` |
+| `orc [categoria] [valor]` | `budget` | `orc lazer 300` |
+| `fixo [valor] [nome] dia [dia] #categoria` | `bill` (`day`) | `fixo 1200 aluguel dia 5 #moradia` |
+| `divida [total] [nome] x[parcelas] dia [dia]` | `debt` | `divida 1200 notebook x6 dia 10` |
+| `pagar [nome]` | `pay` | `pagar aluguel` |
+| `somar [dívida] [valor]` | `add` | `somar notebook 120` |
+| `meta [nome] [valor]` | `goal` | `meta viagem 3000` |
+| `guardar [meta] [valor]` | `save` | `guardar viagem 200` |
+| `saldo` | `balance` | `saldo` |
+
+Os comandos funcionam nos dois idiomas, qualquer que seja o idioma escolhido.
 
 Sem `#`, a categoria é escolhida por uma palavra da descrição, ou fica a primeira do tipo. Gastos e ganhos entram com a data de hoje.
 
@@ -110,7 +115,7 @@ Achou uma falha? Abra uma issue sem detalhes e peça um contato privado.
 
 | Pasta ou arquivo | O que é |
 |---|---|
-| `www/` | o app inteiro |
+| `www/` | o app inteiro; os textos em inglês ficam no dicionário `EN` do `app.js` |
 | `android/` | uma WebView que abre `www/`, sem bibliotecas extras |
 | `test.mjs` | testes das contas e do cofre |
 | `DESIGN.md` | princípios, marca e tokens de design |
