@@ -99,7 +99,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .inline .err { flex-basis: 100%; }
 
 /* estrutura */
-.top { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); }
+.top { display: flex; align-items: center; gap: var(--s2); padding: calc(var(--s3) + env(safe-area-inset-top, 0px)) var(--s4) var(--s3); }
 .top .mark { width: 24px; }
 .brand { font-size: var(--t-l); }
 .brand b { color: var(--accent); font-weight: inherit; }
@@ -155,7 +155,7 @@ thead th { color: var(--muted); font-weight: 400; }
 .me { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s2); }
 .me .mark { width: 56px; }
 .me-n { font-size: var(--t-xl); }
-.login { max-width: 400px; margin: 0 auto; padding: var(--s7) var(--s4); display: grid; gap: var(--s3); }
+.login { max-width: 400px; margin: 0 auto; padding: calc(var(--s7) + env(safe-area-inset-top, 0px)) var(--s4) var(--s7); display: grid; gap: var(--s3); }
 .login .mark { width: 72px; }
 .login .brand { font-size: var(--t-2xl); line-height: 1.1; }
 .login > .row { justify-content: center; }

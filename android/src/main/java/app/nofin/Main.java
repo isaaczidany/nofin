@@ -1,7 +1,9 @@
 package app.nofin;
 
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -18,6 +20,12 @@ public class Main extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         web = new WebView(this);
         web.setFitsSystemWindows(true);
+        if (Build.VERSION.SDK_INT >= 30) // Android 15 desenha atrás das barras: afasta o app da barra de status e da de navegação
+            web.setOnApplyWindowInsetsListener((v, in) -> {
+                android.graphics.Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, b.bottom);
+                return WindowInsets.CONSUMED;
+            });
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
