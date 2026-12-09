@@ -57,7 +57,7 @@ Shows this month next to the previous one, by category, with the change as a per
 - **Language:** English or Portuguese. The app restarts when you switch.
 - **Theme:** system, light or dark.
 - **Lock now.** The app also locks itself after 5 minutes of inactivity.
-- **Groups:** separate trackers, for example Home and Work. The active group shows at the top of the screen.
+- **Groups:** separate trackers, for example Home and Work. The active group is marked in this list.
 - **Security:** change your password and generate a new recovery code.
 - **Backup:** create and restore backups.
 

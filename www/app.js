@@ -346,7 +346,7 @@ function R() {
   if (!K) { a.innerHTML = LOGIN(); a.className = 'in'; $('#bg').hidden = true; return; }
   const g = G(); if (!g) view.t = 'perfil';
   const key = view.t + view.s + mo, h = ({ home: HOME, gastos: GASTOS, comparar: CMP, perfil: PRF })[view.t](g);
-  a.innerHTML = `<header class="top">${MARK}<span class="dot brand">NØ<b>·</b>FIN</span><span class="grp">${E(g?.n || '')}</span></header>
+  a.innerHTML = `<div class="top" aria-hidden="true"></div>
   <main class="pg">${h}</main>
   <nav class="nav" aria-label="${$t('Principal')}">${btn(ico('plus') + `<span>${$t('Lançar')}</span>`, 'sheet', 'tx', 'fab', `aria-label="${$t('Lançar gasto ou ganho')}"`)}${NAV.map(([k, n, i]) => `<button type="button" data-a="go" data-v="${k}" ${view.t == k ? 'aria-current="page"' : ''}>${ico(i)}<span>${n}</span></button>`).join('')}</nav>`;
   a.className = key != lastView ? 'in' : ''; lastView = key;
