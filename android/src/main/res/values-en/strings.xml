@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_desc">What you can spend this month and upcoming bills</string>
+    <string name="w_off">Turn on the summary in Profile, Widgets</string>
+    <string name="w_add">Add expense or income</string>
+</resources>

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 const store = new Map();
 const ctx = vm.createContext({ crypto, TextEncoder, TextDecoder, btoa, atob, structuredClone, console,
   localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) } });
+vm.runInContext(readFileSync(new URL('./www/imp.js', import.meta.url), 'utf8'), ctx);
 vm.runInContext(readFileSync(new URL('./www/app.js', import.meta.url), 'utf8'), ctx);
 const js = s => vm.runInContext(s, ctx);
 let n = 0; const t = async (name, f) => { await f(); n++; console.log('ok', name); };
@@ -18,6 +19,13 @@ await t('somar valor numa dívida ajusta as parcelas restantes', () => {
   assert.equal(js("dvm(g,'2026-01')[0].v"), 200); assert.equal(js("dvm(g,'2026-02')[0].v"), 224);
 });
 await t('limite em % dos ganhos', () => assert.equal(js("lim({lp:30,lim:0,tx:[{t:'r',v:3000,date:'2026-01-05'}]},'2026-01')"), 900));
+await t('extrato OFX e CSV: valores, datas e o que ignorar', () => {
+  const o = js("IMP.read('<OFX><STMTTRN><DTPOSTED>20261103<TRNAMT>-45,90<FITID>A1<MEMO>IFOOD<STMTTRN><DTPOSTED>20261110<TRNAMT>-800.00<FITID>A2<MEMO>PAGAMENTO DE FATURA')");
+  assert.equal(JSON.stringify(o.rows.map(r => [r.date, r.amt, r.id])), JSON.stringify([['2026-11-03', -45.9, 'A1'], ['2026-11-10', -800, 'A2']]));
+  assert.equal(js("IMP.kind('PAGAMENTO DE FATURA', -800).join()"), 'x,skip'); assert.equal(js("IMP.kind('Estorno Netflix', 39.9).join()"), 'g,refund');
+  const c = js("IMP.read('Data;Descrição;Valor\\n01/11/2026;PIX RECEBIDO;1.500,00\\n03/11/2026;UBER;-23,40')");
+  assert.equal(c.rows.map(r => r.amt).join(), '1500,-23.4'); assert.equal(js("IMP.num('(12,30)')"), -12.3);
+});
 await t('importação rejeita dados malformados', () => { assert.equal(js("okGroup({id:1,n:'x',tx:[{id:1,v:'10',date:'2026-01-01'}]})"), null); assert.ok(js("okGroup({id:1,n:'x'})")); });
 
 await t('cadastro cifra os dados e não guarda a senha', async () => {

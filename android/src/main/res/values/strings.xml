@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_desc">Quanto pode gastar no mês e as próximas contas</string>
+    <string name="w_off">Ative o resumo em Perfil, Widgets</string>
+    <string name="w_add">Lançar gasto ou ganho</string>
+</resources>

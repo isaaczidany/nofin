@@ -207,3 +207,22 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 @keyframes sp-ch { from { opacity: 0; } }
 @keyframes sp-blink { 50% { opacity: 0; } }
 @keyframes sp-out { to { opacity: 0; transform: scale(1.06); } }
+
+/* cabeçalhos de seção: o título e as ações quebram linha no celular */
+.sec-h { flex-wrap: wrap; row-gap: var(--s2); }
+.sec-h .row { gap: var(--s2); }
+.b:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.seg [aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+
+/* conferência da importação */
+.imp-h h1 { font-size: var(--t-xl); margin-top: var(--s2); }
+.li.imp { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.li.imp .seg, .li.imp select { grid-column: 1 / -1; }
+.li.imp select { min-height: 40px; }
+.seg.sm > button { min-height: 36px; padding: 0 var(--s2); font-size: var(--t-xs); }
+.li.off > span { color: var(--muted); }
+.tag { color: var(--ink); }
+.impbar { position: fixed; left: 0; right: 0; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 4; display: flex; justify-content: flex-end; gap: var(--s2);
+  padding: var(--s3) var(--s4); background: var(--surface); border-top: 1px solid var(--line); }
+.pg:has(.impbar) { padding-bottom: calc(220px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { .impbar { left: 220px; bottom: 0; } .pg:has(.impbar) { padding-bottom: 120px; } }

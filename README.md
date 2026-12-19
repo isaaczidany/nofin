@@ -48,6 +48,28 @@ The **+** button opens a new entry. Choose Expense or Income, type the amount (`
 - **Debts:** installment purchases or money you owe. Enter the total and the number of installments, each due on a day of the month. **Add** puts an extra amount on the debt, and the remaining installments adjust.
 - **Goals:** how much you want to save, and by when. With a deadline, the app shows how much to save per month.
 
+### Import a bank statement
+
+Most banks export statements as OFX or CSV. Tap **Import statement** (in Expenses, Month, or in Profile, Data) and pick the file. It's read on the device and never leaves it.
+
+Before anything is saved, a review screen lists every line with its date, amount and a suggested category, plus totals by month:
+
+- **Expense or income** comes from the sign of each amount. Tap **Expense**, **Income** or **Skip** on any line to fix it.
+- **Skipped by default:** card bill payments, transfers between your own accounts, investments and redemptions, and anything already imported (re-importing the same file never duplicates).
+- **Refunds** count as negative expenses, so they lower what you spent instead of inflating your income.
+- **Recurring bills:** a line that matches a bill (same amount, within 5 days of the due date) marks that bill as paid.
+- **Past months** just work: each entry goes into the month of its date, and the limit, charts and comparison for that month update.
+- **Card statements in CSV** often list purchases as positive numbers. If expenses show up as income, tap **Flip signs**.
+- **Categories:** when you change one, the app remembers it for that merchant next time.
+
+**Import** saves everything at once, and **Undo** reverts the whole import.
+
+### Home screen widget (APK)
+
+Long-press the home screen, choose Widgets and add NØ·FIN. It resizes from 1×1 to 4×3 and shows more as it grows: what's left to spend, then days left and the daily amount, then the dot ring with the cat and a **+** button to add an entry, then upcoming bills.
+
+The widget stays empty until you turn on **Profile, Widgets, Summary in widgets**, because the home screen shows it even while the app is locked. Turning it off erases the summary from the widget.
+
 ### Compare
 
 Shows this month next to the previous one, by category, with the change as a percentage.
@@ -59,7 +81,7 @@ Shows this month next to the previous one, by category, with the change as a per
 - **Lock now.** The app also locks itself after 5 minutes of inactivity.
 - **Groups:** separate trackers, for example Home and Work. The active group is marked in this list.
 - **Security:** change your password and generate a new recovery code.
-- **Backup:** create and restore backups.
+- **Data:** import a statement, create and restore backups.
 
 Made a mistake? Deleting and paying show an **Undo** notice for 6 seconds.
 
@@ -115,8 +137,8 @@ Found a vulnerability? Open an issue without details and ask for a private conta
 
 | Folder or file | What it is |
 |---|---|
-| `www/` | the whole app; English strings live in the `EN` dictionary in `app.js` |
-| `android/` | a WebView that opens `www/`, with no extra libraries |
+| `www/` | the whole app; English strings live in the `EN` dictionary in `app.js`, and `imp.js` reads OFX and CSV |
+| `android/` | a WebView that opens `www/`, plus the resizable home screen widget, with no extra libraries |
 | `test.mjs` | tests for the money logic and the vault |
 | `DESIGN.md` | design principles, brand and tokens (in Portuguese) |
 | `.github/workflows/build.yml` | tests, builds the APK and publishes the site |
