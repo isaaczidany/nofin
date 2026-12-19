@@ -6,4 +6,6 @@
     <string name="w_add">Add expense or income</string>
     <string name="w_prev_lbl">Left to spend</string>
     <string name="w_prev_sub">27 days</string>
+    <string name="w_open">Open</string>
+    <string name="w_off_tiny">Off</string>
 </resources>
