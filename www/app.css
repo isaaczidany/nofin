@@ -122,7 +122,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 
 /* início */
 .hero { display: grid; justify-items: center; text-align: center; gap: var(--s1); padding: var(--s4) var(--s4) var(--s5); background: var(--surface); border-radius: var(--r-m); }
-.gauge { width: min(72vw, 300px); padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-m); }
+.gauge { width: min(64vw, 260px); padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-m); }
 .gauge svg { display: block; width: 100%; }
 .hero > .lbl { margin-top: calc(-1 * var(--s7)); }
 .hero-n { font-size: var(--t-3xl); line-height: 1.1; }
@@ -131,13 +131,19 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .status { margin: var(--s2) 0 var(--s2); text-wrap: balance; }
 .hero .b { margin-top: var(--s2); }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s2); }
-.tile { display: grid; gap: var(--s2); align-content: space-between; min-height: 96px; padding: var(--s4); text-align: left; border: 0; border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.home-off { color: var(--muted); }
+.home-more { margin-top: var(--s2); }
+.home-steps .li, .home-bills .li { flex-wrap: nowrap; }
+.sec-h .num.sub { font-size: var(--t-s); }
+.tile { display: grid; gap: var(--s1); align-content: space-between; min-height: 72px; padding: var(--s3) var(--s4); text-align: left; border: 0; border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
 .tn { font-size: var(--t-l); overflow-wrap: anywhere; }
 .shake { animation: shake .2s infinite alternate; }
 @keyframes shake { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
-.term { margin-top: var(--s6); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); }
-.term label { display: flex; align-items: center; gap: var(--s2); color: var(--accent); }
-.term input { border: 0; padding: 0; min-height: 40px; background: none; font-size: var(--t-s); }
+.term { margin-top: var(--s6); padding: var(--s2) 0 0; border-top: 1px dashed var(--line); }
+.term label { display: flex; min-height: var(--tap); align-items: center; gap: var(--s2); color: var(--muted); }
+.term input { border: 0; padding: 0; min-height: var(--tap); background: none; font-size: var(--t-s); }
+.term input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-s); }
+@media (max-width: 899px) { .home-rec > li:nth-child(n+4) { display: none; } }
 .hint, .term pre { margin: var(--s2) 0 0; white-space: pre-wrap; font: inherit; font-size: var(--t-s); color: var(--muted); }
 .hint:empty { display: none; }
 
@@ -176,7 +182,7 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 /* PC: trilho lateral e duas colunas */
 @media (min-width: 900px) {
   .top { display: none; }
-  .nav { top: 0; right: auto; width: 220px; grid-template-columns: 1fr; align-content: start; gap: var(--s1); padding: var(--s5) var(--s3) var(--s3); border: 0; border-right: 1px solid var(--line); background: var(--bg); }
+  .nav { top: 0; bottom: 0; right: auto; width: 220px; grid-template-columns: 1fr; align-content: start; gap: var(--s1); padding: var(--s5) var(--s3) var(--s3); border: 0; border-right: 1px solid var(--line); background: var(--bg); }
   .nav > button:not(.fab) { display: flex; justify-content: flex-start; gap: var(--s3); min-height: var(--tap); padding: 0 var(--s3); border-radius: var(--r-full); font-size: var(--t-s); }
   .nav > button:not(.fab) .ic { width: 24px; height: 24px; padding: 0; background: none; }
   .nav [aria-current=page] { background: var(--line); }
@@ -184,7 +190,9 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
   .fab span { display: inline; }
   .pg { max-width: 1100px; margin: 0 0 0 220px; padding: var(--s5) var(--s6) var(--s7); }
   .home { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap: var(--s6); align-items: start; }
-  .home .tiles { margin-top: 0; }
+  .home .col { min-width: 0; }
+  .home-main { position: sticky; top: var(--s5); }
+  .home .col > .sec:first-child { margin-top: 0; }
   dialog { margin: auto; border-radius: var(--r-m); }
   #toast { bottom: var(--s5); left: calc(50% + 110px); }
 }
