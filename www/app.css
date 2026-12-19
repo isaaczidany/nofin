@@ -180,12 +180,27 @@ thead th { color: var(--muted); font-weight: 400; }
 .me { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s2); }
 .me .mark { width: 56px; }
 .me-n { font-size: var(--t-xl); }
-.login { max-width: 400px; margin: 0 auto; padding: calc(var(--s7) + env(safe-area-inset-top, 0px)) var(--s4) var(--s7); display: grid; gap: var(--s3); }
-.login .mark { width: 72px; }
+.login { max-width: 400px; margin: 0 auto; padding: calc(var(--s6) + env(safe-area-inset-top, 0px)) var(--s4) var(--s6); display: grid; gap: var(--s3); }
+.login .mark { width: 56px; }
 .login .brand { font-size: var(--t-2xl); line-height: 1.1; }
-.login > .row { justify-content: center; }
+.lg-h { display: grid; gap: var(--s3); margin-bottom: var(--s2); }
+.login .lead { font-size: var(--t-l); line-height: 1.3; text-wrap: balance; }
+.login .form { margin-top: var(--s2); gap: var(--s2); }
+.login .form .f { margin-top: var(--s1); }
+.login .form .desc { margin-top: calc(var(--s1) * -1); }
+.login .err { margin-top: var(--s1); }
+.login .form .b.pri { margin-top: var(--s2); }
+.pw .b .sl { stroke-width: 1.75; }
+.pw .b[aria-pressed=false] .sl { display: none; }
+.login > .row { justify-content: center; gap: var(--s1) var(--s4); }
+.login.lang { padding-top: calc(var(--s7) + env(safe-area-inset-top, 0px)); }
+.login.lang .mark { width: 72px; }
+.login.lang .lead { margin: var(--s4) 0 var(--s2); }
+.login .lead span { color: var(--muted); }
+.login.lang .desc { text-align: center; margin-top: var(--s2); }
 #app.in .login { animation: enter var(--d-mod) var(--e-in); }
-.code { font-size: var(--t-xl); text-align: center; padding: var(--s3); border: 1px dashed var(--field); border-radius: var(--r-s); overflow-wrap: anywhere; }
+@media (min-width: 900px) { .login { padding-top: calc(var(--s7) + var(--s5)); } }
+.code { font-size: var(--t-xl); text-align: center; padding: var(--s4) var(--s3); margin: var(--s3) 0; user-select: all; border: 1px dashed var(--field); border-radius: var(--r-s); overflow-wrap: anywhere; }
 
 /* perfil: linhas de ação (título + o que faz), preferências em segmentado */
 .prf { max-width: 640px; }
