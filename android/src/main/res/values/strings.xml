@@ -1,6 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="w_desc">Quanto pode gastar no mês e as próximas contas</string>
+    <string name="w_desc">Quanto pode gastar no mês, dias restantes e próximas contas. Toque no + para lançar.</string>
     <string name="w_off">Ative o resumo em Perfil, Widgets</string>
+    <string name="w_off_short">Desligado</string>
     <string name="w_add">Lançar gasto ou ganho</string>
+    <string name="w_prev_lbl">Pode gastar</string>
+    <string name="w_prev_sub">27 dias</string>
 </resources>

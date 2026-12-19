@@ -6,14 +6,19 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">monospace</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">11sp</item>
         <item name="android:textColor">@color/w_mut</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
     </style>
-    <style name="WRow" parent="WSmall">
-        <item name="android:textSize">13sp</item>
-        <item name="android:textColor">@color/w_ink</item>
-        <item name="android:paddingTop">4dp</item>
+    <style name="WRowText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/w_val</item>
+        <item name="android:maxLines">1</item>
     </style>
 </resources>

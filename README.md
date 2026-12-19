@@ -66,7 +66,7 @@ Before anything is saved, a review screen lists every line with its date, amount
 
 ### Home screen widget (APK)
 
-Long-press the home screen, choose Widgets and add NØ·FIN. It resizes from 1×1 to 4×3 and shows more as it grows: what's left to spend, then days left and the daily amount, then the dot ring with the cat and a **+** button to add an entry, then upcoming bills.
+Long-press the home screen, choose Widgets and add NØ·FIN. It resizes from 1×1 to 6×4 and composes itself for each size, without cutting or overlapping anything: the amount left to spend is always the hero, then days left and the daily amount, then the dot ring with the cat and a **+** button to add an entry (top-right corner), then upcoming bills. On Android 12 and later it follows the system corner radius and shows a live preview in the widget picker. If the month has changed and the app has not run yet, it asks you to open the app instead of showing last month's number.
 
 The widget stays empty until you turn on **Profile, Widgets, Summary in widgets**, because the home screen shows it even while the app is locked. Turning it off erases the summary from the widget.
 
