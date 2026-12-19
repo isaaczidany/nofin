@@ -228,9 +228,10 @@ dialog .form { margin: 0; }
 dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 .foot { position: sticky; bottom: 0; display: grid; gap: var(--s2); margin-top: var(--s1); padding: var(--s3) 0 calc(var(--s4) + env(safe-area-inset-bottom)); background: var(--surface); }
 .foot-b { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s2); }
+.foot-b.eq { grid-template-columns: 1fr 1fr; } /* rótulos de tamanho parecido (folha do código) */
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
 #toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: var(--s3);
-  max-width: min(92vw, 440px); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: var(--r-full); background: var(--ink); color: var(--on-ink); font-size: var(--t-s); }
+  max-width: min(92vw, 440px); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: var(--r-m); background: var(--ink); color: var(--on-ink); font-size: var(--t-s); }
 #toast[hidden] { display: none; }
 #toast .b { min-height: 36px; color: inherit; border-color: color-mix(in srgb, var(--on-ink) 40%, transparent); }
 
