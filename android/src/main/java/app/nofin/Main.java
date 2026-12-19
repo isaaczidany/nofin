@@ -108,8 +108,13 @@ public class Main extends Activity {
     class Bridge {
         @JavascriptInterface
         public void update(String json) {
+            if (json != null && json.length() > 8192) return; // o resumo tem poucas centenas de bytes: ignora lixo
             getSharedPreferences("w", MODE_PRIVATE).edit().putString("s", json == null ? "" : json).apply();
-            Widget.refresh(getApplicationContext());
+            try {
+                Widget.refresh(getApplicationContext());
+            } catch (RuntimeException e) {
+                // um widget que falha ao desenhar não pode derrubar o app
+            }
         }
     }
 }

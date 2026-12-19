@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="w_desc">What you can spend this month and upcoming bills</string>
+    <string name="w_desc">What you can spend this month, days left and upcoming bills. Tap + to add an entry.</string>
     <string name="w_off">Turn on the summary in Profile, Widgets</string>
+    <string name="w_off_short">Off</string>
     <string name="w_add">Add expense or income</string>
+    <string name="w_prev_lbl">Left to spend</string>
+    <string name="w_prev_sub">27 days</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cor do texto de valor: enabled=false vira vermelho (negativo/atrasada), selected=true vira apagado (desatualizado). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/w_red" android:state_enabled="false" />
+    <item android:color="@color/w_ink" />
+</selector>

@@ -4,4 +4,6 @@
     <color name="w_ink">#0A0A0A</color>
     <color name="w_mut">#5C5C59</color>
     <color name="w_line">#D2D2CE</color>
+    <color name="w_red">#B3121A</color>
+    <color name="w_dot_red">#D71921</color>
 </resources>
