@@ -4,7 +4,7 @@
 
 1. **Um número por tela.** O "Pode gastar" é o herói da tela inicial. Todo o resto apoia esse número.
 2. **Vermelho é alarme.** Só aparece em risco: limite perto do fim, orçamento estourado, conta atrasada, erro. A única exceção é o ponto da marca.
-3. **Ponto só onde há dado.** A matriz de pontos desenha números, o anel do limite, barras e o horizonte de gastos. Nunca é enfeite.
+3. **Ponto só onde há dado.** A matriz de pontos desenha números, o anel do limite, barras e o horizonte de gastos. Nunca é enfeite. O horizonte de fundo só aparece na área vazia, abaixo do conteúdo, e nunca passa atrás de texto.
 4. **O dinheiro fica no aparelho.** Sem internet, dados cifrados, bloqueio automático.
 
 ## Marca
@@ -29,9 +29,14 @@ O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda 
 
 ## Padrões
 
-- **Android:** barra inferior com 4 destinos e rótulos, mais o botão de ação (+) no canto inferior direito. O botão Voltar do sistema fecha a folha aberta e depois volta pelas telas.
+- **Android:** barra inferior com 4 destinos e rótulos, mais o botão de ação (+) na própria barra, à direita: ele nunca flutua sobre o conteúdo. No Início sem limite definido o + some, porque a ação principal é Definir limite. O botão Voltar do sistema fecha a folha aberta e depois volta pelas telas.
 - **PC:** trilho lateral com o botão "Lançar" no topo e a tela inicial em duas colunas.
 - **Formulários:** rótulo sempre visível acima do campo. O erro aparece junto do formulário, marca o campo (borda de alarme) e mantém o que você digitou.
 - **Folhas:** todas seguem o mesmo molde: título, campos com rótulo, rodapé fixo com `Cancelar` (1/3) e a ação principal com verbo específico (2/3, no alcance do polegar). Escolhas curtas (tipo, categoria) são botões de um toque, não listas. Lançar gasto/ganho: valor em Doto primeiro, categoria da última vez já marcada, data de hoje.
 - **Perfil:** seções por frequência de uso (grupos, dados, widgets, preferências, segurança). Cada ação diz o que faz numa linha; idioma e tema são segmentados.
-- **Excluir:** sem caixa de confirmação. Um aviso com Desfazer fica na tela por 6 segundos.
+- **Editar e excluir lançamento:** tocar na linha abre a folha de lançar em modo edição (valores preenchidos, tipo e categoria corrigíveis, `Salvar alterações`, e `Excluir` como botão secundário). Não há X em cada linha. Vale para Gastos e para Últimos lançamentos do Início. Contas fixas, dívidas, metas e categorias mantêm o X, que fica oculto quando só há um grupo.
+- **Excluir:** sem caixa de confirmação. Um aviso com Desfazer fica na tela por 6 segundos. Exceção: descartar uma importação já corrigida pede confirmação na própria barra.
+- **Alvos de toque:** 48 px no mínimo em tudo que se toca (abas, Pagar, Desfazer, segmentados, botões de estado vazio). O Pagar é o mesmo componente em Início, Fixos e Parcelas.
+- **Botão principal da folha:** sempre ativo. Faltou o valor, o erro aparece junto do campo. Categorias terminam com o chip `+ Nova`, que abre a folha de categoria e volta com ela marcada.
+- **Ação sem volta:** o código de recuperação pede um segundo toque no próprio botão.
+- **Cor de alarme:** vermelho nunca sozinho. Alarmes levam ícone ou peso (negrito). No Comparar, vermelho só para gasto que subiu e passou do orçamento.
