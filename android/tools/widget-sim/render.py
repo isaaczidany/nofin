@@ -42,77 +42,80 @@ def draw(w, h, fs, T, th, f=0.62, st=1, neg=False, bg_wall=True):
     d.rounded_rectangle([X, Y, X + w * S, Y + h * S], radius=24 * S, fill=th['bg'], outline=th['line'], width=S)
     dp = lambda v: round(v * S)
     ink = th['ink']; red = th['red']; mut = th['mut']
-    def text(x, y, s, sp, col, bold=False, maxw=None):
+    def text(x, y, s, sp, col, bold=False):
         ft = font(sp, fs, bold)
         d.text((X + dp(x), Y + dp(y)), s, font=ft, fill=col, anchor='la')
-        wpx = d.textlength(s, font=ft) / S
-        return wpx
+        return d.textlength(s, font=ft) / S
     hp, pt = P['hp'], P['pt']
     ok = True
-    def chk(x0, y0, x1, y1, name):
+    def chk(x0, y0, x1, y1):
         nonlocal ok
         if x1 > w - 0.5 or y1 > h + 0.5 or x0 < -0.5 or y0 < -0.5: ok = False; d.rectangle([X + dp(x0), Y + dp(y0), X + dp(x1), Y + dp(y1)], outline='#ff00ff', width=2)
     def addbtn(x, y):
         cx, cy = x + 22, y + 22
         d.ellipse([X + dp(cx - 18), Y + dp(cy - 18), X + dp(cx + 18), Y + dp(cy + 18)], fill=ink)
-        ft = font(24, 1, False)
-        d.text((X + dp(cx), Y + dp(cy)), '+', font=ft, fill=th['bg'], anchor='mm')
-        chk(x, y, x + 44, y + 44, 'add')
-    if P['state'] == 'off':
+        d.text((X + dp(cx), Y + dp(cy)), '+', font=font(24, 1, False), fill=th['bg'], anchor='mm')
+        chk(x, y, x + 44, y + 44)
+    def ringpaste(x, y):
+        ri = ring_img(f, st, th, (dp(P['ring_w']), dp(P['ring_h']))); im.paste(ri, (X + dp(x), Y + dp(y)), ri)
+        chk(x, y, x + P['ring_w'], y + P['ring_h'])
+    if P['state'] != 'ok':
         y = pt
         if P['lbl']: text(hp, y, T['brand'], LBL_SP, mut); y += 14 * fs
         if P['msg']:
             cpl = max(1, int((w - 2 * hp) / (6.6 * fs)))
-            words, lines, cur = P['msg'].split(), [], ''
-            for wd in words:
+            lines, cur = [], ''
+            for wd in P['msg'].split():
                 if len(cur) + len(wd) + (1 if cur else 0) <= cpl: cur = (cur + ' ' + wd).strip()
                 else: lines.append(cur); cur = wd
             lines.append(cur)
-            for ln in lines[:P['msg_lines']]: text(hp, y, ln, 11, ink); y += 15 * fs
-            chk(hp, pt, w - hp, y, 'msg')
+            for ln in lines: text(hp, y, ln, 11, ink); y += 15 * fs
+        chk(hp, pt, w - hp, y)
         return im, P, ok
     layout = P['layout']
-    x0, tx_w = hp, P['tx_w']
+    lh = 14 * fs
+    sp = P['val_sp']
+    text_h = (lh if P['lbl'] else 0) + 1.2 * sp * fs + (lh if P['sub'] else 0) + (lh if P['day'] else 0)
     y = pt
-    row_top = y
-    if layout == 'col':
-        if P['top']:
-            if P['ring']: im.paste(ring_img(f, st, th, (dp(48), dp(43))), (X + dp(hp), Y + dp(y)), ring_img(f, st, th, (dp(48), dp(43))))
-            addbtn(w - hp - 44, y - 0)
-            y += 44
-    else:
-        main_top = y
-        if P['ring']:
-            rowh = max(44, 1.2 * P['val_sp'] * fs + (14 * fs if P['lbl'] else 0) + (14 * fs if P['sub'] else 0) + (14 * fs if P['day'] else 0))
-            rh = min(50, rowh); rw = rh * 300 / 270
-            ri = ring_img(f, st, th, (dp(rw), dp(rh))); im.paste(ri, (X + dp(hp), Y + dp(main_top + (rowh - rh) / 2)), ri)
-            x0 = hp + 66
-        addbtn(w - hp - 44, main_top)
-    # texto
-    ty = y
-    if P['lbl']: text(x0, ty, T['lbl'], LBL_SP, mut); ty += 14 * fs
-    if P['val']:
-        sp = P['val_sp']; x = x0
-        col = mut if P['val_dim'] else (red if neg else ink)
-        if P['cur']: wcur = text(x, ty + 1.2 * sp * fs - 14 * fs * 1.0, T['cur'], CUR_SP, col) + 3; x += wcur
-        num = '—' if P['val_dash'] else T['num']
-        wn = text(x, ty, num, sp, col, True)
-        chk(x0, ty, x + wn, ty + 1.2 * sp * fs, 'val')
-        ty += 1.2 * sp * fs
-    if P['sub']: text(x0, ty, P['sub'], SUB_SP, mut); chk(x0, ty, x0 + tw(P['sub'], SUB_SP, fs), ty + 14 * fs, 'sub'); ty += 14 * fs
-    if P['day']: text(x0, ty, P['day'], SUB_SP, mut); chk(x0, ty, x0 + tw(P['day'], SUB_SP, fs), ty + 14 * fs, 'day'); ty += 14 * fs
+    x0 = hp
     if layout == 'row':
-        ty = max(ty, main_top + 44)
+        main_h = max(text_h, 44, P['ring_h'])
+        if P['ring']:
+            ringpaste(hp, y + (main_h - P['ring_h']) / 2); x0 = hp + P['ring_w'] + 10
+        addbtn(w - hp - 44, y)
+        ty = y + (main_h - text_h) / 2
+        after = y + main_h
+    else:
+        if P['top']:
+            if P['ring']: ringpaste(hp, y + (P['top_h'] - P['ring_h']) / 2)
+            if P['add']: addbtn(w - hp - 44, y)
+            y += P['top_h']
+        ty = y
+        after = ty + text_h
+    col = red if neg else ink
+    if P['lbl']: text(x0, ty, P['lbl'], LBL_SP, mut); ty += lh
+    x = x0
+    if P['cur']:
+        wc = d.textlength(T['cur'], font=font(P['cur_sp'], fs)) / S
+        text(x, ty + 1.2 * sp * fs - 14 * fs, T['cur'], P['cur_sp'], col); x += wc + 3
+    wn = text(x, ty, P['num'], sp, col, True)
+    chk(x0, ty, x + wn, ty + 1.2 * sp * fs)
+    ty += 1.2 * sp * fs
+    if P['sub']: text(x0, ty, P['sub'], SUB_SP, mut); chk(x0, ty, x0 + tw(P['sub'], SUB_SP, fs), ty + lh); ty += lh
+    if P['day']: text(x0, ty, P['day'], SUB_SP, mut); chk(x0, ty, x0 + tw(P['day'], SUB_SP, fs), ty + lh); ty += lh
     if P['bills']:
-        ty += 10
-        text(hp, ty, T['bl'] if 'bl' in T else 'Próximas contas', LBL_SP, mut); ty += 14 * fs
+        ty = after + 10
+        text(hp, ty, T.get('bl', 'Próximas contas'), LBL_SP, mut); ty += lh
         for i in range(P['bills']):
             dd, nn, vv = T['bills'][i]
             c = red if i == 0 and T.get('late') else ink
-            text(hp, ty + 3 * fs, dd, 12, c); wv = tw(vv, 12, fs); nn = nn[:max(1, int((w - 2 * hp - 26 * fs - wv - 8) / (7.2 * fs)))]; text(hp + 26 * fs, ty + 3 * fs, nn, 12, c)
-            text(w - hp - wv, ty + 3 * fs, vv, 12, c)
+            text(hp, ty + 3, dd, 12, c); wv = tw(vv, 12, fs)
+            maxc = max(1, int((w - 2 * hp - 26 - wv - 8) / (7.2 * fs)))
+            if len(nn) > maxc: nn = nn[:max(1, maxc - 1)] + '\u2026'
+            text(hp + 26, ty + 3, nn, 12, c)
+            text(w - hp - wv, ty + 3, vv, 12, c)
             ty += ROW_H * fs
-    chk(hp, pt, w - hp, ty if layout == 'row' else ty, 'all')
+        chk(hp, pt, w - hp, ty)
     return im, P, ok
 
 def sheet(path, sizes, fs, T, th, **kw):
@@ -131,11 +134,12 @@ def sheet(path, sizes, fs, T, th, **kw):
 
 if __name__ == '__main__':
     import os; os.makedirs('out', exist_ok=True)
-    grp = {'pequenos': ['1x1', '1x1g', '1x2', '1x3', '2x1', '2x1g', '2x2', '2x3', '2x4'], 'largos': ['3x1', '3x2', '3x3', '4x1', '4x2', '4x2g', '4x3', '4x4', '5x2', '5x3', '6x4']}
+    grp = {'pequenos': ['1x1', '1x1g', '1x2', '1x3', '2x1', '2x1g', '2x2', '2x3', '2x4'], 'largos': ['3x1', '3x2', '3x3', '3x4', '4x1', '4x2', '4x2g', '4x3', '4x4', '5x2', '5x3', '6x4']}
     for tn, th in THEMES.items():
         for gn, ks in grp.items(): sheet(f'out/{gn}-{tn}.png', {k: SIZES[k] for k in ks}, 1.0, T_(), th)
-    sel = ['1x1g', '2x1g', '2x2', '3x2', '4x1', '4x2', '4x3']
+    sel = ['1x1', '1x2', '2x1', '2x1g', '2x2', '3x1', '3x2', '4x2', '4x4']
     sheet('out/desligado-claro.png', {k: SIZES[k] for k in sel}, 1.0, T_(off=True), THEMES['claro'])
     sheet('out/desatualizado-claro.png', {k: SIZES[k] for k in sel}, 1.0, T_(stale=True), THEMES['claro'])
+    sheet('out/desatualizado-escuro.png', {k: SIZES[k] for k in sel}, 1.0, T_(stale=True), THEMES['escuro'])
     sheet('out/negativo-escuro.png', {k: SIZES[k] for k in sel}, 1.0, T_(num='−312', val='−R$ 312'), THEMES['escuro'], f=0.0, st=4, neg=True)
     sheet('out/fonte130-claro.png', {k: SIZES[k] for k in ['1x1g', '2x1g', '2x2', '2x3', '3x1', '3x2', '4x2', '4x3']}, 1.3, T_(), THEMES['claro'])

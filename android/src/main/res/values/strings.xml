@@ -5,4 +5,6 @@
     <string name="w_add">Lançar gasto ou ganho</string>
     <string name="w_prev_lbl">Pode gastar</string>
     <string name="w_prev_sub">27 dias</string>
+    <string name="w_open">Abrir</string>
+    <string name="w_off_tiny">Off</string>
 </resources>

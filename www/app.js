@@ -494,14 +494,14 @@ function impApply() {
 }
 /* ---------- widgets da tela inicial (só no APK, só com a opção ligada) ---------- */
 let wk;
-Object.assign(EN, {/* widget */ 'dias': 'days', 'sem limite': 'no limit', '/dia': '/day', 'Abra o app': 'Open the app'}); // fica aqui, e não na linha 8, para não dar conflito com as outras áreas
+Object.assign(EN, {/* widget */ 'dias': 'days', 'sem limite': 'no limit', '/dia': '/day', 'Abra o app': 'Open the app', 'Livre': 'Free'}); // fica aqui, e não na linha 8, para não dar conflito com as outras áreas
 function wpush() {
   clearTimeout(wk); wk = setTimeout(() => {
     const nb = window.NofinBridge; if (!nb || !V) return; if (!V.wg) return nb.update('');
     const g = G(), m = ym(), L = lim(g, m), rest = L - sm(g, m, 'g'), u = L ? 1 - rest / L : 0, st = !L ? 1 : u > 1 ? 4 : u > .9 ? 3 : u > .7 ? 2 : u > .4 ? 1 : 0, dn = +td().slice(8), dl = dim(m) - dn + 1;
-    const bills = fxm(g, m).filter(f => !f.ok && f.t == 'g').concat(dvm(g, m).filter(x => !x.ok)).sort((a, b) => a.d - b.d).slice(0, 3)
+    const bills = fxm(g, m).filter(f => !f.ok && f.t == 'g').concat(dvm(g, m).filter(x => !x.ok)).sort((a, b) => a.d - b.d).slice(0, 5)
       .map(b => ({ d: String(b.d).padStart(2, '0'), n: b.n + (b.p ? ' ' + b.i + '/' + b.p : ''), v: M(b.v), late: b.d < dn }));
-    nb.update(JSON.stringify({ m, lbl: $t('Pode gastar'), val: L ? (rest < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(rest)).toLocaleString(LOC) : '—', cur: L ? 'R$' : '', num: L ? (rest < 0 ? '−' : '') + Math.round(Math.abs(rest)).toLocaleString(LOC) : '—', neg: rest < 0, f: L ? Math.max(0, Math.min(1, rest / L)) : 0, st,
+    nb.update(JSON.stringify({ m, lbl: $t('Pode gastar'), ls: $t('Livre'), val: L ? (rest < 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(rest)).toLocaleString(LOC) : '—', cur: L ? 'R$' : '', num: L ? (rest < 0 ? '−' : '') + Math.round(Math.abs(rest)).toLocaleString(LOC) : '—', neg: rest < 0, f: L ? Math.max(0, Math.min(1, rest / L)) : 0, st,
       sub: L ? dl + $t(' dias restantes') : $t('sem limite definido'), ss: L ? dl + ' ' + $t('dias') : $t('sem limite'), day: L && rest > 0 ? M(rest / dl) + $t(' por dia') : '', ds: L && rest > 0 ? M(rest / dl) + $t('/dia') : '', bl: $t('Próximas contas'), none: $t('Nenhuma conta pendente'), stale: $t('Abra o app para atualizar'), sts: $t('Abra o app'), bills }));
   }, 300);
 }
