@@ -40,3 +40,5 @@ O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda 
 - **Botão principal da folha:** sempre ativo. Faltou o valor, o erro aparece junto do campo. Categorias terminam com o chip `+ Nova`, que abre a folha de categoria e volta com ela marcada.
 - **Ação sem volta:** o código de recuperação pede um segundo toque no próprio botão.
 - **Cor de alarme:** vermelho nunca sozinho. Alarmes levam ícone ou peso (negrito). No Comparar, vermelho só para gasto que subiu e passou do orçamento.
+- **Importação sem regra:** linha sem regra de categoria e sem aprendizagem vem sem categoria ("Escolher categoria"), marcada como atenção. "Preencher N sem categoria com..." aplica uma categoria às vazias (por tipo). Importar fica bloqueado, com o motivo escrito ao lado. Importar extrato mora só em Gastos > Mês e nos Primeiros passos.
+- **Sem emoji:** só ícones SVG do app (alerta, check), nunca caracteres que o Android troque por emoji.
