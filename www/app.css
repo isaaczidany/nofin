@@ -251,7 +251,7 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 #toast[hidden] { display: none; }
 #toast .b { min-height: var(--tap); color: inherit; border-color: color-mix(in srgb, var(--on-ink) 40%, transparent); }
 
-/* PC: trilho lateral e duas colunas */
+/* tela larga (tablet): trilho lateral e duas colunas */
 @media (min-width: 900px) {
   .top { display: none; }
   .nav { top: 0; bottom: 0; right: auto; width: 220px; grid-template-columns: 1fr; align-content: start; gap: var(--s1); padding: var(--s5) var(--s3) var(--s3); border: 0; border-right: 1px solid var(--line); background: var(--bg); }

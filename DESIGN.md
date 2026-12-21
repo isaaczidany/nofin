@@ -9,7 +9,7 @@
 
 ## Marca
 
-`NØ·FIN` em Doto. O símbolo é um Ø em matriz de pontos 9×9 com o ponto central vermelho, que é o "·" do nome. O ícone do app é o símbolo branco sobre preto, nas versões adaptativa (Android) e PNG (PWA).
+`NØ·FIN` em Doto. O símbolo é um Ø em matriz de pontos 9×9 com o ponto central vermelho, que é o "·" do nome. O ícone do app é o símbolo branco sobre preto, na versão adaptativa do Android.
 
 ## Tokens
 
@@ -30,7 +30,7 @@ O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda 
 ## Padrões
 
 - **Android:** barra inferior com 4 destinos e rótulos, mais o botão de ação (+) na própria barra, à direita: ele nunca flutua sobre o conteúdo. No Início sem limite definido o + some, porque a ação principal é Definir limite. O botão Voltar do sistema fecha a folha aberta e depois volta pelas telas.
-- **PC:** trilho lateral com o botão "Lançar" no topo e a tela inicial em duas colunas.
+- **Tela larga (tablet):** trilho lateral com o botão "Lançar" no topo e a tela inicial em duas colunas.
 - **Formulários:** rótulo sempre visível acima do campo. O erro aparece junto do formulário, marca o campo (borda de alarme) e mantém o que você digitou.
 - **Folhas:** todas seguem o mesmo molde: título, campos com rótulo, rodapé fixo com `Cancelar` (1/3) e a ação principal com verbo específico (2/3, no alcance do polegar). Escolhas curtas (tipo, categoria) são botões de um toque, não listas. Lançar gasto/ganho: valor em Doto primeiro, categoria da última vez já marcada, data de hoje.
 - **Perfil:** seções por frequência de uso (grupos, dados, widgets, preferências, segurança). Cada ação diz o que faz numa linha; idioma e tema são segmentados.

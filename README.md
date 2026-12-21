@@ -8,9 +8,7 @@ The app never uses the internet. Everything stays on your device, encrypted with
 
 **Android (APK):** download the `.apk` from the [latest release](https://github.com/isaaczidany/nofin/releases/latest) and open it on your phone. If Android asks, allow installing apps from this source.
 
-**Android or desktop, in the browser:** open [isaaczidany.github.io/nofin](https://isaaczidany.github.io/nofin/) in Chrome or Edge and choose "Install app" (on Android it's in the ⋮ menu). After the first visit, it opens without internet.
-
-Each install keeps its own data. The APK and the browser app don't share data.
+There is no web version on purpose: your data stays only on your device.
 
 ## First use
 
@@ -141,11 +139,9 @@ Found a vulnerability? Open an issue without details and ask for a private conta
 | `android/` | a WebView that opens `www/`, plus the resizable home screen widget, with no extra libraries |
 | `test.mjs` | tests for the money logic and the vault |
 | `DESIGN.md` | design principles, brand and tokens (in Portuguese) |
-| `.github/workflows/build.yml` | tests, builds the APK and publishes the site |
+| `.github/workflows/build.yml` | tests and builds the APK |
 
-**Publish a version:** on GitHub, go to Releases, Draft a new release, create a tag (for example `v1.0.0`) and publish. From a terminal, `git tag v1.0.0 && git push --tags` does the same. The workflow runs the tests, builds the APK and attaches it to the release within a few minutes. Every push to `main` deploys the web app to GitHub Pages.
-
-**Turn on GitHub Pages:** once, in Settings, Pages, Source, choose **GitHub Actions**.
+**Publish a version:** on GitHub, go to Releases, Draft a new release, create a tag (for example `v1.0.0`) and publish. From a terminal, `git tag v1.0.0 && git push --tags` does the same. The workflow runs the tests, builds the APK and attaches it to the release within a few minutes.
 
 **Sign the production APK:** without a key, the workflow builds a debug APK, which installs fine but isn't ideal for distribution.
 1. Create the key once: `keytool -genkeypair -v -keystore nofin.jks -alias nofin -keyalg RSA -keysize 4096 -validity 10000`.
