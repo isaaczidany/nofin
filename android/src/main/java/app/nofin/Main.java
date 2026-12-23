@@ -6,6 +6,7 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
 import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -104,8 +105,28 @@ public class Main extends Activity {
         else super.onBackPressed();
     }
 
-    /** Recebe do app só o resumo do widget, e só com a opção ligada em Perfil. Vazio apaga o resumo. */
+    /**
+     * Constante de retorno de toque para "ok", "pay" ou "err"; -1 para o resto. CONFIRM e REJECT só existem a partir
+     * da API 30 (minSdk 26).
+     */
+    static int hapticFor(String kind) {
+        boolean r = Build.VERSION.SDK_INT >= 30;
+        if ("ok".equals(kind)) return r ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY;
+        if ("pay".equals(kind)) return r ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.CONTEXT_CLICK;
+        if ("err".equals(kind)) return r ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS;
+        return -1;
+    }
+
+    /** Ponte com o app: recebe o resumo do widget (só com a opção ligada em Perfil; vazio apaga) e pede retorno de toque. */
     class Bridge {
+        /** Sem permissão VIBRATE: performHapticFeedback respeita o ajuste de toque do sistema. */
+        @JavascriptInterface
+        public void tap(String kind) {
+            final int k = hapticFor(kind);
+            if (k >= 0) runOnUiThread(() -> web.performHapticFeedback(k)); // a ponte roda fora da thread da UI
+        }
+
+
         @JavascriptInterface
         public void update(String json) {
             if (json != null && json.length() > 8192) return; // o resumo tem poucas centenas de bytes: ignora lixo
