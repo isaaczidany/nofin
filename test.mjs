@@ -38,6 +38,14 @@ await t('repetir: até 3 recentes distintos do tipo, sem pagamentos de conta', (
 });
 await t('modo discreto mascara M e NR', () => { assert.equal(js("DISC=true; M(10)+NR(10)"), 'R$ ••••R$ ••••'); js('DISC=false'); });
 
+await t('modo discreto: salvar sem tocar no valor mantém o original', () => {
+  js("var z={id:1,n:'z',cats:[{i:1,n:'A',t:'g'}],tx:[{id:5,t:'g',v:1234.56,c:1,d:'',date:'2026-01-02'}],fx:[],fp:{},dv:[],dp:{},mt:[],lim:987.65,lp:0};V={gid:1,groups:[z]};DISC=true");
+  ctx.document = { querySelector: () => ({}) }; const ch0 = js('ch'); js("ch=f=>f(); var h=SHEETS.tx(z,{x:z.tx[0]})"); assert.ok(!/1234|1\.234/.test(js('h')));
+  assert.equal(js("F.addTx({id:'5',t:'g',v:'',c:'1',d:'novo',date:'2026-01-02'})"), undefined); assert.equal(js('z.tx[0].v'), 1234.56);
+  js('h=SHEETS.lim(z)'); assert.ok(!js('h').includes('987')); js("F.setLim({m:'v',v:''})"); assert.equal(js('z.lim'), 987.65);
+  js('DISC=false; held=null; V=null'); ctx.ch = ch0; delete ctx.document;
+});
+
 await t('cadastro cifra os dados e não guarda a senha', async () => {
   const r = await js("register('ana','senha-forte-1')");
   assert.match(r.rc, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);

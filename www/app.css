@@ -94,6 +94,10 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 @media (hover: hover) { .chips input:not(:checked) + span:hover { border-color: var(--ink); } }
 .pw { position: relative; display: block; }
 .pw input { padding-right: 56px; }
+.vh { display: flex; gap: var(--s2); align-items: center; }
+.vh input { flex: 1; }
+.vh .b { flex: none; min-width: var(--tap); min-height: var(--tap); }
+.vh .b[hidden] { display: none; }
 .pw .b { position: absolute; right: 0; top: 0; }
 .err { color: var(--danger); font-size: var(--t-s); text-wrap: pretty; }
 .err:empty { display: none; }
