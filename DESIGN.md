@@ -43,7 +43,7 @@ O contraste foi conferido nos dois temas: o texto fica acima de 4,5:1 e a borda 
 - **Importação sem regra:** linha sem regra de categoria e sem aprendizagem vem sem categoria ("Escolher categoria"), marcada como atenção. "Preencher N sem categoria com..." aplica uma categoria às vazias (por tipo). Importar fica bloqueado, com o motivo escrito ao lado. Importar extrato mora só em Gastos > Mês e nos Primeiros passos.
 - **Sem emoji:** só ícones SVG do app (alerta, check), nunca caracteres que o Android troque por emoji.
 - **Calendário (Gastos > Mês):** grade de 7 colunas; o ponto tem 4 tamanhos conforme a posição do dia entre os dias com gasto, sem vermelho; hoje tem contorno. Tocar filtra a lista e mostra o total do dia; tocar de novo limpa.
-- **Comparar:** no mês atual vale "Até dia N" por padrão (ou "Mês inteiro"), e o título diz qual. Abaixo do número principal, os gastos de 6 meses em colunas de pontos, com mês e valor em texto e base zero.
+- **Comparar:** no mês atual vale "Até dia N" por padrão (ou "Mês inteiro"), e o título diz qual. Abaixo do número principal, os gastos de 6 meses em colunas de pontos, com mês e valor em texto (em reais inteiros; o exato está nas tabelas e no resumo para leitor de tela) e base zero.
 - **Pagar em Fixos e Dívidas:** sólido só quando atrasado; os demais em contorno, do mesmo tamanho. A ação "Nova ..." do cabeçalho é em contorno.
 - **Metas:** um botão "Guardar ou retirar" abre o campo. Meta batida é texto com check, sem comemoração.
 - **Descrição da aba:** aparece só no estado vazio.

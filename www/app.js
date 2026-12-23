@@ -255,10 +255,11 @@ function GASTOS(g) {
 const dlong = d => new Date(d + 'T12:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
 function CAL(g) { // calendário do mês: 4 tamanhos de ponto pela posição do dia entre os dias com gasto (um valor alto não achata os outros)
   const v = Array.from({ length: dim(mo) }, (_, i) => g.tx.reduce((a, x) => x.t == 'g' && x.date == dd(mo, i + 1) ? a + x.v : a, 0)), spent = v.filter(q => q > 0),
-    first = new Date(+mo.slice(0, 4), +mo.slice(5) - 1, 1).getDay(), today = td();
+    first = new Date(+mo.slice(0, 4), +mo.slice(5) - 1, 1).getDay(), today = td(),
+    tab = gday.startsWith(mo) ? gday : today.startsWith(mo) ? today : dd(mo, 1); // uma só parada de Tab; as setas andam pelos dias
   const wd = Array.from({ length: 7 }, (_, i) => `<span aria-hidden="true">${new Date(2023, 0, 1 + i).toLocaleDateString(LOC, { weekday: 'narrow' })}</span>`).join(''); // 1/1/2023 foi um domingo
   return `<div class="gas-cal" role="group" aria-label="${$t('Dias do mês')}">${wd}${'<span></span>'.repeat(first)}${v.map((q, i) => { const d = dd(mo, i + 1);
-    return `<button type="button" data-a="gday" data-v="${d}" aria-pressed="${d == gday}"${d == today ? ' aria-current="date"' : ''} aria-label="${dlong(d)}, ${M(q)}"><span>${i + 1}</span><i${q > 0 ? ` class="l${Math.ceil(spent.filter(x => x <= q).length / spent.length * 4)}"` : ''}></i></button>`; }).join('')}</div>`;
+    return `<button type="button" data-a="gday" data-v="${d}" tabindex="${d == tab ? 0 : -1}" aria-pressed="${d == gday}"${d == today ? ' aria-current="date"' : ''} aria-label="${dlong(d)}, ${M(q)}"><span>${i + 1}</span><i${q > 0 ? ` class="l${Math.ceil(spent.filter(x => x <= q).length / spent.length * 4)}"` : ''}></i></button>`; }).join('')}</div>`;
 }
 function MES(g) {
   const day = gday.startsWith(mo) ? gday : '', ts = g.tx.filter(x => x.date.startsWith(day || mo)).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id), tot = t => ts.reduce((a, x) => x.t == t ? a + x.v : a, 0), i = tot('r'), e = tot('g'),
@@ -297,8 +298,8 @@ function MT(g) {
 const upto = (g, n) => ({ ...g, tx: g.tx.filter(x => +x.date.slice(8) <= n) }); // só os dias 1 a n de cada mês
 function trend(g) { // 6 meses em colunas de pontos, base zero; o mês escolhido em destaque
   const l = [5, 4, 3, 2, 1, 0].map(k => { const m = sh(mo, -k); return [m, sm(g, m, 'g')]; }), mx = Math.max(1, ...l.map(x => x[1]));
-  return sec($t('Gastos em 6 meses, em R$'), `<div class="gas-tr-w"><div class="gas-tr" role="img" aria-label="${$t('Gastos por mês: ')}${l.map(([m, v]) => mname(m) + ' ' + M(v)).join(', ')}">${l.map(([m, v]) => { const h = v > 0 ? Math.max(1, Math.round(v / mx * 8)) : 0, [a, b] = NR(v).split(DEC);
-    return `<div class="${m == mo ? 'cur' : ''}"><svg viewBox="0 0 30 80" aria-hidden="true">${Array.from({ length: h * 3 }, (_, i) => `<circle cx="${i % 3 * 10 + 5}" cy="${75 - (i / 3 | 0) * 10}" r="3.6"/>`).join('')}</svg><span>${mshort(m)}</span><span class="num">${a}<small>${b == null ? '' : DEC + b}</small></span></div>`; }).join('')}</div></div>${mo == ym() ? `<p class="desc">${$t('O mês atual ainda está em andamento.')}</p>` : ''}`);
+  return sec($t('Gastos em 6 meses, em R$'), `<div class="gas-tr-w"><div class="gas-tr" role="img" aria-label="${$t('Gastos por mês: ')}${l.map(([m, v]) => mname(m) + ' ' + M(v)).join(', ')}">${l.map(([m, v]) => { const h = v > 0 ? Math.max(1, Math.round(v / mx * 8)) : 0, n = DISC ? '••••' : NR(Math.round(v)).split(DEC)[0]; // sem centavos: não cabem na coluna; o resumo e as tabelas têm o valor exato
+    return `<div class="${m == mo ? 'cur' : ''}"><svg viewBox="0 0 30 80" aria-hidden="true">${Array.from({ length: h * 3 }, (_, i) => `<circle cx="${i % 3 * 10 + 5}" cy="${75 - (i / 3 | 0) * 10}" r="3.6"/>`).join('')}</svg><span>${mshort(m)}</span><span class="num">${n}</span></div>`; }).join('')}</div></div>${mo == ym() ? `<p class="desc">${$t('O mês atual ainda está em andamento.')}</p>` : ''}`);
 }
 function CMP(g0) {
   const now = mo == ym(), n = +td().slice(8), part = now && !cmpFull, g = part ? upto(g0, n) : g0;
@@ -383,7 +384,9 @@ let tt = null, tk;
 function paintToast() { const el = $('#toast'); el.innerHTML = tt ? `<span>${E(DISC ? tt.t.replace(/R\$\s?-?\d(?:[\d.,]*\d)?/g, MASK) : tt.t)}</span>${tt.snap ? btn($t('Desfazer'), 'undo') : ''}` : ''; el.hidden = !tt; }
 function toast(t, snap) { tt = { t, snap }; clearTimeout(tk); tk = setTimeout(() => { tt = null; paintToast(); }, 6000); paintToast(); }
 // muda os dados, salva e redesenha; com rótulo, oferece Desfazer (outra mudança cancela o Desfazer anterior)
-function ch(f, label) { const snap = label && JSON.stringify(V.groups); f(); save(); if (label) toast(label, snap); else if (tt?.snap) { tt = null; paintToast(); } R(); }
+function ch(f, label) { const snap = label && JSON.stringify(V.groups), had = gday && new Set(G().tx.map(x => x.id + x.date)); f(); save();
+  if (had && G().tx.some(x => !had.has(x.id + x.date) && x.date != gday)) gday = ''; // lançamento novo noutro dia: o filtro o esconderia
+  if (label) toast(label, snap); else if (tt?.snap) { tt = null; paintToast(); } R(); }
 const nav = p => { Object.assign(view, p); history.pushState({ ...view }, ''); R(); };
 const findG = id => V.groups.find(x => x.id == id);
 const A = {
@@ -624,7 +627,10 @@ function init() {
   });
   document.addEventListener('input', e => { if (e.target.getAttribute?.('aria-invalid')) { e.target.removeAttribute('aria-invalid'); e.target.form?.querySelectorAll('.err').forEach(x => x.textContent = ''); } if (e.target.name == 'q') { const w = nz(e.target.value.trim().split(/\s+/)[0] || ''), m = w ? SY.filter(([k]) => k.some(x => x == w || (w.length > 1 && x.startsWith(w)))).map(x => x[1]) : []; $('#hn').textContent = !w ? '' : m.length ? m.join('\n') : $t('comandos: ') + SY.map(x => x[1].split(' ')[0]).join(', '); bg(G()); } }); // a dica cresce: o horizonte recua
   document.addEventListener('change', e => { if (e.target.matches?.('[data-imp]')) { readImport(e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset?.ic != null && imp) { imp.rows[+e.target.dataset.ic].c = e.target.value ? +e.target.value : undefined; imp.dirty = 1; imp.ask = 0; if (e.target.value) { const i = e.target.dataset.ic; R(); $(`[data-ic="${i}"]`)?.focus(); } return; } if (e.target.dataset?.fc && imp) { (imp.fc ||= {})[e.target.dataset.fc] = +e.target.value; return; } const f = e.target.form, n = e.target.name; if (n == 't' && f?.dataset.f == 'addTx') { const g = G(), t = e.target.value; const x = sheetO?.x; $('.chips', f).outerHTML = catChips(g, t, x && x.t == t ? x.c : lastCat(g, t), true); if (!x) $('.rep', f).innerHTML = repChips(g, t); if (!x) $('.foot .pri', f).textContent = t == 'r' ? $t('Salvar ganho') : $t('Salvar gasto'); } if (n == 'm' && f?.dataset.f == 'setLim') { const p = e.target.value == 'p', i = $('[name=v]', f); i.previousElementSibling.textContent = p ? $t('Porcentagem dos ganhos (%)') : $t('Valor por mês (R$)'); i.placeholder = p ? '70' : '1000'; } });
-  document.addEventListener('change', e => { if (e.target.matches?.('[data-imp]')) { readImport(e.target.files[0]); e.target.value = ''; return; } if (e.target.dataset?.ic != null && imp) { imp.rows[+e.target.dataset.ic].c = e.target.value ? +e.target.value : undefined; imp.dirty = 1; imp.ask = 0; if (e.target.value) { const i = e.target.dataset.ic; R(); $(`[data-ic="${i}"]`)?.focus(); } return; } if (e.target.dataset?.fc && imp) { (imp.fc ||= {})[e.target.dataset.fc] = +e.target.value; return; } const f = e.target.form, n = e.target.name; if (n == 't' && f?.dataset.f == 'addTx') { const g = G(), t = e.target.value; const x = sheetO?.x; $('.chips', f).outerHTML = catChips(g, t, x && x.t == t ? x.c : lastCat(g, t), true); if (!x) $('.foot .pri', f).textContent = t == 'r' ? $t('Salvar ganho') : $t('Salvar gasto'); } if (n == 'm' && f?.dataset.f == 'setLim') { const p = e.target.value == 'p', i = $('[name=v]', f); i.previousElementSibling.textContent = p ? $t('Porcentagem dos ganhos (%)') : $t('Valor por mês (R$)'); i.placeholder = p ? '70' : '1000'; } });
+  document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-a=gday]'), s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -31, End: 31 }[e.key]; if (!b || !s || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); const l = [...b.parentNode.querySelectorAll('[data-a=gday]')], i = l.indexOf(b); (Math.abs(s) == 31 ? l[s < 0 ? 0 : l.length - 1] : l[i + s])?.focus(); });
+  document.addEventListener('focusin', e => { const b = e.target.closest?.('[data-a=gday]'); if (b) b.parentNode.querySelectorAll('[data-a=gday]').forEach(x => x.tabIndex = x == b ? 0 : -1); });
+  document.addEventListener('pointerdown', e => { if (e.target.closest?.('[data-a=impok]:disabled')) haptic('err'); }); // botão desabilitado não gera click
   const dlg = $('#dlg');
   dlg.addEventListener('close', () => { sheet = null; out = null; if (history.state?.sh) history.back(); });
   addEventListener('popstate', e => { if (dlg.open) return dlg.close(); if (e.state && K) { view = { t: e.state.t, s: e.state.s }; R(); } });

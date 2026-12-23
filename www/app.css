@@ -378,8 +378,6 @@ td.neg { font-weight: 700; }
 .gas-tr svg { width: 30px; height: 80px; margin-bottom: var(--s2); fill: var(--muted); border-bottom: 1px solid var(--field); box-sizing: content-box; }
 .gas-tr span { color: var(--muted); }
 .gas-tr .num { color: var(--ink); }
-.gas-tr small { display: block; min-height: 1.5em; color: inherit; }
-@media (min-width: 600px) { .gas-tr small { display: inline; } } /* no celular os centavos descem para a linha de baixo */
 .gas-tr .cur svg { fill: var(--ink); }
 .gas-tr .cur span { color: var(--ink); font-weight: 700; }
 
