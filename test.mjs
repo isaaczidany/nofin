@@ -28,6 +28,12 @@ await t('extrato OFX e CSV: valores, datas e o que ignorar', () => {
 });
 await t('importação rejeita dados malformados', () => { assert.equal(js("okGroup({id:1,n:'x',tx:[{id:1,v:'10',date:'2026-01-01'}]})"), null); assert.ok(js("okGroup({id:1,n:'x'})")); });
 
+await t('repetir: até 3 recentes distintos do tipo, sem pagamentos de conta', () => {
+  js("var r={cats:[{i:1,n:'A',t:'g'},{i:2,n:'B',t:'r'}],fp:{'7:2026-01':6},dp:{},tx:[[1,10,'pão','01'],[2,10,'Pão','05'],[3,20,'uber','04'],[4,30,'x','03'],[5,40,'y','02'],[6,99,'aluguel','09']].map(([id,v,d,day])=>({id,v,d,t:'g',c:1,date:'2026-01-'+day}))}");
+  assert.equal(js("recent(r,'g').map(x=>x.id).join()"), '2,3,4'); assert.equal(js("recent(r,'r').length"), 0);
+});
+await t('modo discreto mascara M e NR', () => { assert.equal(js("DISC=true; M(10)+NR(10)"), 'R$ ••••R$ ••••'); js('DISC=false'); });
+
 await t('cadastro cifra os dados e não guarda a senha', async () => {
   const r = await js("register('ana','senha-forte-1')");
   assert.match(r.rc, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);

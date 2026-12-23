@@ -29,9 +29,12 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-m)/1.5 var(--f-mono); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 var(--t-m)/1.5 var(--f-mono); font-variant-numeric: tabular-nums; }
+html, body { overscroll-behavior: none; }
+button, label { touch-action: manipulation; }
+button, label.b, .chips label, .seg label { -webkit-user-select: none; user-select: none; }
 h1, h2, p { margin: 0; }
-h2 { font-size: var(--t-s); font-weight: 700; }
+h2 { font-size: var(--t-m); font-weight: 700; }
 small, .desc, .lbl, .empty { color: var(--muted); font-size: var(--t-s); text-wrap: pretty; }
 .dot { font-family: var(--f-dot); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -102,7 +105,7 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 .seg [aria-selected=true], .seg input:checked + span { background: var(--ink); color: var(--on-ink); }
 .seg label { position: relative; }
 .seg input { position: absolute; opacity: 0; }
-.seg > button:active, .seg label:active span { scale: .97; }
+.seg > button:active, .seg label:active span { scale: .96; }
 .seg input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* listas e seções */
@@ -131,7 +134,8 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 .desc { margin-top: var(--s2); }
 .seg + .desc, .seg + .month { margin-top: var(--s3); }
 .nw { white-space: nowrap; }
-#app.in .pg { animation: enter var(--d-mod) var(--e-in); }
+#app.in .pg { animation: enter var(--d-norm) var(--e-in); }
+.arrive { animation: enter var(--d-norm) var(--e-in); }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 
 /* barra inferior (Android: 4 destinos com rótulo + botão de ação) */
@@ -246,10 +250,21 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 .foot-b.eq { grid-template-columns: 1fr 1fr; } /* rótulos de tamanho parecido (folha do código) */
 .foot-b.eq.arm { grid-template-columns: 1fr; } /* confirmação no próprio botão: o texto longo ocupa a linha toda */
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
-#toast { position: fixed; left: 50%; translate: -50% 0; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: var(--s3);
+#toast { position: fixed; width: max-content; left: 50%; translate: -50% 0; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; gap: var(--s3);
   max-width: min(92vw, 440px); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: var(--r-m); background: var(--ink); color: var(--on-ink); font-size: var(--t-s); }
 #toast[hidden] { display: none; }
 #toast .b { min-height: var(--tap); color: inherit; border-color: color-mix(in srgb, var(--on-ink) 40%, transparent); }
+
+/* toque: linhas, abas, blocos e chips respondem como os botões */
+.seg > button, .seg span, .nav > button:not(.fab), .prf-act, .tx-b, .tile, .chip-new { transition: background-color var(--d-fast) var(--e-std), scale var(--d-fast) var(--e-std); }
+.nav > button:not(.fab):active, .prf-act:active, .tx-b:active, .tile:active { scale: .96; }
+
+/* lançar: repetir um lançamento recente */
+.rep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-width: 0; }
+.rep:empty { display: none; }
+.rep .lbl { flex-basis: 100%; margin-bottom: calc(-1 * var(--s1)); }
+.rep .b { max-width: 100%; }
+.rep-n { min-width: 0; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* tela larga (tablet): trilho lateral e duas colunas */
 @media (min-width: 900px) {
