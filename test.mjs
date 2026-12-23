@@ -18,6 +18,10 @@ await t('somar valor numa dívida ajusta as parcelas restantes', () => {
   assert.equal(js('x.tot'), 1320); assert.equal(js('x.v'), 224); assert.equal(js('x.tot-dvs(g,x).s'), 1120);
   assert.equal(js("dvm(g,'2026-01')[0].v"), 200); assert.equal(js("dvm(g,'2026-02')[0].v"), 224);
 });
+await t('comparar até o dia N soma só os dias 1 a N, também no mês mais curto', () => {
+  js("var g={tx:[{t:'g',v:10,date:'2026-02-10'},{t:'g',v:20,date:'2026-02-11'},{t:'g',v:5,date:'2026-02-28'}]}");
+  assert.equal(js("sm(upto(g,10),'2026-02','g')"), 10); assert.equal(js("sm(upto(g,31),'2026-02','g')"), 35);
+});
 await t('limite em % dos ganhos', () => assert.equal(js("lim({lp:30,lim:0,tx:[{t:'r',v:3000,date:'2026-01-05'}]},'2026-01')"), 900));
 await t('extrato OFX e CSV: valores, datas e o que ignorar', () => {
   const o = js("IMP.read('<OFX><STMTTRN><DTPOSTED>20261103<TRNAMT>-45,90<FITID>A1<MEMO>IFOOD<STMTTRN><DTPOSTED>20261110<TRNAMT>-800.00<FITID>A2<MEMO>PAGAMENTO DE FATURA')");

@@ -322,7 +322,7 @@ dialog h2 { font-size: var(--t-l); margin-bottom: var(--s2); }
 
 /* gastos: lançamentos, fixos, dívidas, metas e comparar */
 .sec-h .b { min-height: var(--tap); }
-.sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--s3); min-height: var(--tap); font-size: var(--t-s); color: var(--muted); }
+.sum { padding-top: var(--s2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--s3); min-height: var(--tap); font-size: var(--t-s); color: var(--muted); }
 .sum b { color: var(--ink); font-weight: 700; }
 .sum .b { color: var(--ink); }
 small.neg, .sum .neg { font-weight: 700; }
@@ -349,11 +349,39 @@ small.neg, .sum .neg { font-weight: 700; }
 .bud-v { text-align: left; margin-top: calc(-1 * var(--s2)); }
 .li.bud .num small { color: var(--muted); font-size: inherit; }
 .li.bud .end { margin-left: 0; }
-.cmp-h { display: grid; gap: var(--s1); padding: var(--s4) 0; }
+.cmp-h { grid-template-columns: minmax(0, 1fr); display: grid; gap: var(--s1); padding: var(--s4) 0; }
 .cmp-n { font-size: var(--t-2xl); line-height: 1.1; }
+.cmp-n.long { font-size: var(--t-xl); }
 .cmp-l { margin: var(--s2) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s1); font-size: var(--t-s); }
 th:nth-child(n+2), td:nth-child(n+2) { white-space: nowrap; }
 td.neg { font-weight: 700; }
+.gas-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 calc(-1 * var(--s2)); justify-items: stretch; text-align: center; font-size: var(--t-s); font-variant-numeric: tabular-nums; } /* margem de 8 px em 360 px: célula continua com 48 px */
+.gas-cal > span { color: var(--muted); padding-bottom: var(--s1); }
+.gas-cal button { display: grid; grid-template-rows: auto 12px; place-content: center; justify-items: center; align-items: center; gap: var(--s1); min-height: 52px; padding: 0; border: 1px solid transparent; border-radius: var(--r-s); background: none; color: var(--ink); font: inherit; cursor: pointer; touch-action: manipulation; user-select: none; transition: scale var(--d-fast) var(--e-std); }
+.gas-cal button:active { scale: .96; }
+.gas-cal [aria-current=date] { border-color: var(--ink); font-weight: 700; }
+.gas-cal [aria-pressed=true] { background: var(--ink); color: var(--on-ink); }
+.gas-cal i { width: 0; height: 0; border-radius: 50%; background: currentColor; }
+.gas-cal .l1 { width: 4px; height: 4px; } .gas-cal .l2 { width: 6px; height: 6px; } .gas-cal .l3 { width: 9px; height: 9px; } .gas-cal .l4 { width: 12px; height: 12px; }
+.desc + .gas-cal { margin-top: var(--s4); }
+.gas-cal + .sec { margin-top: var(--s5); }
+@media (min-width: 900px) { .gas-cal { margin: 0; } }
+@media (hover: hover) { .gas-cal button:not([aria-pressed=true]):hover { border-color: var(--field); } }
+.gas-mt .ic { width: 16px; height: 16px; margin-right: var(--s1); vertical-align: -3px; }
+.gas-mt b { color: var(--ink); }
+.gas-open { grid-column: 1 / -1; justify-self: start; margin-top: var(--s1); }
+.gas-per { margin-top: var(--s3); }
+.gas-per + .sec { margin-top: var(--s5); }
+.gas-tr-w { display: flex; flex-direction: row-reverse; overflow-x: auto; margin: 0 calc(-1 * var(--s2)); } /* valor enorme: a figura rola a partir do mês atual, o número não quebra */
+.gas-tr { flex: 1 0 auto; display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); gap: 0 var(--s1); padding-top: var(--s4); text-align: center; font-size: var(--t-s); }
+.gas-tr > div { display: grid; justify-items: center; align-content: start; }
+.gas-tr svg { width: 30px; height: 80px; margin-bottom: var(--s2); fill: var(--muted); border-bottom: 1px solid var(--field); box-sizing: content-box; }
+.gas-tr span { color: var(--muted); }
+.gas-tr .num { color: var(--ink); }
+.gas-tr small { display: block; min-height: 1.5em; color: inherit; }
+@media (min-width: 600px) { .gas-tr small { display: inline; } } /* no celular os centavos descem para a linha de baixo */
+.gas-tr .cur svg { fill: var(--ink); }
+.gas-tr .cur span { color: var(--ink); font-weight: 700; }
 
 /* conferência da importação */
 .imp-h h1 { font-size: var(--t-xl); margin-top: var(--s2); }
