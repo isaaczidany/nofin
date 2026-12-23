@@ -332,7 +332,7 @@ td.neg { font-weight: 700; }
 
 /* conferência da importação */
 .imp-h h1 { font-size: var(--t-xl); margin-top: var(--s2); }
-.imp-tot { display: flex; gap: var(--s6); margin: var(--s3) 0 0; }
+.imp-tot { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: var(--s3) 0 0; }
 .imp-tot dt { color: var(--muted); font-size: var(--t-s); }
 .imp-tot dd { margin: 0; font-size: var(--t-l); line-height: 1.4; white-space: nowrap; }
 .imp-sg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); margin-top: var(--s2); }
@@ -350,6 +350,9 @@ td.neg { font-weight: 700; }
 .li.imp.att::before { content: ''; position: absolute; left: -10px; top: var(--s3); bottom: var(--s3); width: 3px; border-radius: 2px; background: var(--ink); }
 .imp-w { max-width: 720px; }
 .imp-ctl { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--s2); } /* celular: o segmentado numa linha, a categoria embaixo */
+/* toque nos controles da linha (a linha em si não é tocável) */
+.imp-ctl .seg > button, .imp-ctl select { transition: background-color var(--d-fast) var(--e-std), scale var(--d-fast) var(--e-std); }
+.imp-ctl .seg > button:active, .imp-ctl select:active { scale: .96; }
 .imp-q, .imp-nc { flex-basis: 100%; font-size: var(--t-s); }
 .imp-nc { font-weight: 700; margin: 0; }
 .imp-ctl select { flex: 1; min-width: 0; font-size: var(--t-s); padding: 0 28px 0 var(--s3); background-position: calc(100% - 16px) 50%, calc(100% - 10px) 50%; }

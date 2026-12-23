@@ -217,6 +217,23 @@ public class Widget extends AppWidgetProvider {
         return p;
     }
 
+    static final String HIDDEN = "••••";
+
+    /** 7 caracteres na largura que "R$" mais 4 pontos ocupariam, entre 10 e 24 sp. */
+    static int hiddenSp(int valSp, int curSp) {
+        return Math.max(10, Math.min(24, (2 * curSp + 4 * valSp) / 7));
+    }
+
+    /** Modo discreto: nenhum valor em dinheiro aparece (nem o sinal); anel e porcentagem continuam. */
+    static void discreet(Txt t) {
+        String money = "R\\$ " + HIDDEN, any = "−?R\\$[\\s\u00a0]*[0-9.,]+";
+        if (!t.cur.isEmpty()) t.num = HIDDEN; // sem limite o "—" fica
+        t.neg = false;
+        t.day = t.day.replaceAll(any, money);
+        t.sday = t.sday.replaceAll(any, money);
+        if (t.bills != null) for (String[] b : t.bills) b[2] = "R$ " + HIDDEN;
+    }
+
     /** "−12.345" vira "−12k" e "1.234.567" vira "1M"; qualquer outro formato fica como está. */
     static String compact(String n) {
         java.util.regex.Matcher k = java.util.regex.Pattern.compile("^(−?\\d{1,3})[.,]\\d{3}$").matcher(n);
@@ -289,6 +306,7 @@ public class Widget extends AppWidgetProvider {
                     t.bills[i] = new String[]{x.optString("d"), x.optString("n"), x.optString("v"), x.optBoolean("late") ? "1" : "0"};
                 }
             }
+            if (j.optBoolean("disc")) discreet(t);
         }
         Fixed f = new Fixed();
         f.offMsg = c.getString(R.string.w_off);
@@ -329,6 +347,11 @@ public class Widget extends AppWidgetProvider {
         if (p.cur) {
             v.setTextViewText(R.id.cur, t.cur);
             v.setTextViewTextSize(R.id.cur, TypedValue.COMPLEX_UNIT_SP, p.curSp);
+        }
+        if (HIDDEN.equals(t.num)) { // "R$ ••••" num texto só: pontos grandes ficariam soltos acima do "R$" pequeno
+            vis(v, R.id.cur, false);
+            v.setTextViewText(R.id.val, "R$ " + HIDDEN);
+            v.setTextViewTextSize(R.id.val, TypedValue.COMPLEX_UNIT_SP, hiddenSp(p.valSp, p.curSp));
         }
         if (p.sub != null) v.setTextViewText(R.id.sub, p.sub);
         if (p.day != null) v.setTextViewText(R.id.day, p.day);
